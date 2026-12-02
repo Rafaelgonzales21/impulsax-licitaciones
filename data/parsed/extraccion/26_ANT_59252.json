@@ -1,0 +1,22 @@
+{
+ "entry": "21009788",
+ "docs": {"PCAP": "03 PCAP.pdf", "PPT": "06 PPT.pdf", "ANEXOS": "04 ANEXOS PCAP.pdf (fichero OTRO_3)"},
+ "objeto": {"texto": "Suministro de la licencia Signals ChemDraw University Edition Medium (151 a 300 usuarios) con mantenimiento y soporte durante un año, para docencia en varios centros de la Universidad de Sevilla. Es una renovación: la licencia actual estuvo vigente del 11/11/2025 al 10/11/2026. Incluye soporte técnico telefónico y actualizaciones automáticas de versión durante la vigencia.", "fuente": "PPT p.1; Anexos PCAP p.1 (ap. 04)"},
+ "precio": {
+  "sin_iva": "21.098,00 € (tanto alzado)", "sin_iva_fuente": "Anexos PCAP p.1 (ap. 06.a y 07)",
+  "con_iva": "25.528,58 € (IVA 4.430,58 €). Para la anualidad 2027 se reservan 25.129,83 € = 21.098,00 € + 4.031,83 € de IVA no deducible (el pliego lo rotula \"IVA no deducible 9%\", pero 4.031,83 € es el 91 % del IVA: solo se deduce el 9 %)", "con_iva_fuente": "Anexos PCAP p.1 (ap. 06 y 08)",
+  "valor_estimado": "21.098,00 €", "valor_estimado_fuente": "Anexos PCAP p.1 (ap. 05)",
+  "duracion": "Entrega o puesta a disposición el 11/11/2026, o en la fecha de formalización si es posterior. Duración hasta el 10/11/2027", "duracion_fuente": "Anexos PCAP p.1 (ap. 12)",
+  "prorrogas": "No procede", "prorrogas_fuente": "Anexos PCAP p.1 (ap. 13)",
+  "forma_pago": "Facturación anual anticipada a partir del 1/01/2027, en FACe. Facturas a administracion-sic@us.es", "forma_pago_fuente": "Anexos PCAP p.1 (ap. 16, 19, 20)"
+ },
+ "criterios": [
+  {"criterio": "Valoración económica del precio", "puntos": "100", "calculo": "Puntos = Puntuación máxima × Oferta más baja / Oferta del licitador", "fuente": "Anexos PCAP p.5 (Anexo III.B)"},
+  {"criterio": "Criterios de juicio de valor", "puntos": "0", "calculo": "No proceden", "fuente": "Anexos PCAP p.5 (Anexo III.A)"}
+ ],
+ "formula_precio": {"texto": "P = 100 × Oferta más baja / Oferta del licitador", "fuente": "Anexos PCAP p.5 (Anexo III.B)"},
+ "baja_temeraria": {"texto": "Se consideran, en principio, desproporcionadas o anormales las ofertas que estén en los supuestos del art. 85 del RD 1098/2001 (RGLCAP)", "fuente": "Anexos PCAP p.5 (Anexo III.B)"},
+ "cierre": {"fecha_hora": "10/12/2026 18:00", "fecha_fuente": "XML PLACSP (TenderSubmissionDeadlinePeriod). No consta en los pliegos una fecha concreta", "lugar": "Licitación electrónica: archivo único presentado con la Herramienta de Preparación y Presentación de Ofertas de la Plataforma de Contratación del Sector Público", "lugar_fuente": "Anexos PCAP p.4"},
+ "procedimiento": "Abierto simplificado con valor estimado < 60.000 €, sin ROLECE obligatorio (Anexos PCAP p.1, ap. 02)",
+ "observaciones": ["Hay un documento adicional 'Autorización Admón. Reajuste Anualidades'. La fecha de inicio (11/11/2026) es anterior a la publicación, así que en la práctica regirá la fecha de formalización"]
+}

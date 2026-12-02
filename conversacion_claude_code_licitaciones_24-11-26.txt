@@ -1,0 +1,1174 @@
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~\Desktop\impulsax
+
+
+❯ Te coloco en contexto de la situación planteada:                              
+  Hay que sacar todas las licitaciones publicadas en España el 24/11/2026 de    
+  desarrollo web, software o IA, con importe por debajo de 70.000 €. De cada    
+  una necesito expediente, órgano, título y enlace, y luego 4 cosas sacadas de  
+  los pliegos (PCAP y PPT):                                                     
+  - qué piden (objeto y trabajos, 3-4 líneas)                                   
+  - cuánto pagan (sin IVA y con IVA, duración, prórrogas y forma de pago)       
+  - el baremo en tabla criterio | puntos | cómo se calcula, con la fórmula del  
+  precio y lo de la baja temeraria                                              
+  - el cierre: fecha y hora exacta y dónde se presenta                          
+                                                                                
+  Lo van a comparar con la lista real de ese día, así que lo importante es no   
+  dejarme ninguna y no meter cosas que no son.                                  
+                                                                                
+  Lo que he decidido para no liarnos:                                           
+  - Fuente: datos abiertos de la Plataforma de Contratación, pero los dos       
+  feeds, el de perfiles y el de plataformas agregadas (que es donde salen las   
+  autonómicas). Sin contratos menores.                                          
+  - Ojo con la fecha: tiene que ser la de publicación del anuncio de licitación 
+  (el DOC_CN), no el <updated> del entry, que cambia cada vez que tocan algo.   
+  - Importe: presupuesto base sin IVA < 70.000. Guárdame también con IVA y el   
+  valor estimado.                                                               
+  - Si tiene lotes y el total pasa de 70k aunque algún lote no, a una lista     
+  aparte de dudosas.                                                            
+  - Temática: CPV 72xxxxxx, 48xxxxxx y 72413000, más palabras clave en el       
+  título, y luego lo repasamos a mano.                                          
+  - No te inventes nada. Si no viene en el pliego pon "No consta" y dime        
+  siempre de qué documento y página sale cada dato.                             
+                                                                                
+  Hazlo en Python en esta carpeta (data/raw, data/parsed, pliegos, fichas,      
+  salida). De momento no ejecutes nada, solo dime en 4-5 líneas cómo lo vas a   
+  hacer.                                                                        
+
+● Así lo haría:
+
+  1. Descarga (data/raw): bajo los ZIP mensuales de noviembre 2026 de los dos
+     feeds ATOM (licitacionesPerfilesContratanteCompleto3 y
+     PlataformasAgregadasSinMenores) y sigo los enlaces next hasta cubrir del
+     24/11 en adelante. Dejo cada entry en su última versión según su id y quito
+     los que vienen en deleted-entry.
+  2. Filtro (data/parsed): me quedo con los entries que tienen un
+     ValidNoticeInfo con NoticeTypeCode = DOC_CN e IssueDate = 2026-11-24. El
+     <updated> no lo uso para filtrar. De cada uno saco TaxExclusiveAmount,
+     TotalAmount y EstimatedOverallContractAmount y aplico el corte de < 70.000
+     sin IVA. Si tiene lotes y el total pasa de 70.000, va a dudosas.csv.
+  3. Temática: filtro por CPV 72*/48*/72413000 o por palabras clave en el
+     título. Para que lo repases a mano genero candidatas.csv con expediente,
+     órgano, título, enlace, importes, CPV y el motivo de inclusión. Al lado va
+     descartadas_borde.csv, con las que cumplen fecha e importe pero no
+     temática, para que veas si se me ha escapado alguna.
+  4. Pliegos (pliegos): bajo el PCAP (LegalDocumentReference) y el PPT
+     (TechnicalDocumentReference), además de los anexos, y extraigo el texto
+     página a página con pdfplumber. Para cada una de las 4 secciones busco por
+     patrones (objeto, presupuesto, criterios, fórmula, baja anormal, plazo de
+     presentación) y guardo el fragmento literal con documento y página. Si no
+     aparece, pongo "No consta".
+  5. Salida (fichas y salida): una ficha Markdown por licitación con la tabla
+     del baremo (criterio | puntos | cómo se calcula) y las citas a documento y
+     página, más un Excel resumen. La hora de cierre la saco del XML
+     (TenderSubmissionDeadlinePeriod) y la cruzo con el PCAP. Si no coinciden,
+     lo marco.
+
+  Dime si te encaja y empiezo.
+
+✻ Baked for 15s · done 20:45
+
+❯ Vale perfecto, me encaja, puedes continuar.                                   
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● Mientras se descargan los ZIP, escribo el parser del ATOM.
+
+  Listed 1 directory, ran 2 shell commands (ctrl+o to expand)
+
+● Escribo el parser de los feeds mientras termina la descarga.
+
+● Write(scripts\parse_feeds.py)
+  ⎿  Wrote 145 lines to scripts\parse_feeds.py
+       1 """Parsea los ATOM de PLACSP (perfiles + plataformas agregadas) 
+         a JSON.
+       2 
+       3 Uso: python scripts/parse_feeds.py data/raw/perfiles_202611.zip
+         data/raw/agregadas_202611.zip [extra.atom ...]
+       4 
+       5 Salida: data/parsed/entries.json  -> {entry_id: {...ultima versi
+         on..., "doc_cn_dates": [...todas las vistas...]}}
+       6         data/parsed/deleted.json  -> {entry_id: fecha_borrado}
+       7 """
+     … +138 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Hay DOC_CN publicados en DOUE y BOE con fechas propias. Cuento como fecha de
+  publicación la del Perfil del contratante y guardo las demás aparte.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(scripts\filtrar.py)
+  ⎿  Wrote 128 lines to scripts\filtrar.py
+       1 """Filtra entries.json: DOC_CN del 24/11/2026 + importe + temáti
+         ca.
+       2 
+       3 Salida en data/parsed/:
+       4   candidatas.csv        fecha OK, importe < 70k, temática OK
+       5   dudosas.csv           temática OK pero importe/lotes/fecha dud
+         osos
+       6   descartadas_borde.csv fecha + importe OK pero sin temática (pa
+         ra repaso manual)
+       7   candidatas.json       registros completos de candidatas + dudo
+     … +122 lines (~5 KB) (ctrl+o to expand)
+
+  Listed 1 directory (ctrl+o to expand)
+
+● Write(scripts\descargar_pliegos.py)
+  ⎿  Wrote 80 lines to scripts\descargar_pliegos.py
+       1 """Descarga PCAP/PPT/anexos de las candidatas y extrae su texto 
+         página a página.
+       2 
+       3 pliegos/<expediente>/<tipo>_<n>.<ext>      fichero original
+       4 pliegos/<expediente>/<tipo>_<n>.pages.json lista de textos por p
+         ágina (pág. 1 = índice 0)
+       5 pliegos/<expediente>/indice.json          qué se bajó, de dónde
+         y qué falló
+       6 """
+       7 import json
+     … +73 lines (ctrl+o to expand)
+
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● Background command "Download November monthly ZIPs for both feeds" completed
+  (exit code 0)
+
+● Descarga terminada. Ahora parseo los dos ZIP y filtro.
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● Uno de los ZIP llegó truncado porque curl cortó por timeout. Lo reanudo sin
+  límite de tiempo.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Estoy reanudando la descarga de los ZIP de noviembre. Cuando terminen, los
+  parseo y filtro.
+
+✻ Worked for 7m 58s · done 20:56
+
+● Background command "Resume both downloads and validate ZIPs" completed (exit
+  code 0)
+
+  Read 1 file (ctrl+o to expand)
+
+● El ZIP de agregadas está completo (50 ficheros), pero el de perfiles tendrá
+  que descargarse otra vez desde cero porque el servidor no permite reanudar.
+  Lanzo esa descarga sin límite de tiempo y mientras tanto pruebo el pipeline
+  con las agregadas. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Madrid publica su perfil con otro nombre de medio ("PCPCM – Perfil
+  contratante"), así que lo cuento también como perfil.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Varias entradas vascas tienen dos DOC_CN en perfil. Miro cómo están
+  exactamente:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● El País Vasco reemite un DOC_CN cada vez que cambia un anuncio, así que la
+  fecha válida es la del primer DOC_CN en perfil. Saco esos expedientes de la
+  lista y los guardo en un CSV aparte. · summary
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(scripts\filtrar.py)
+  ⎿  Added 12 lines, removed 5 lines
+       83  def main():
+       84      entries = json.loads((P / "entries.json").read_text(encodi
+           ng="utf-8"))
+       85      deleted = json.loads((P / "deleted.json").read_text(encodi
+           ng="utf-8"))
+       86 -    cand, dud, borde, full = [], [], [], {}                   
+       86 +    cand, dud, borde, repub, full = [], [], [], [], {}        
+       87      for eid, r in entries.items():
+       88          plat, otros = fechas_cn(r)
+       89          fechas_plat = {f for _, f in plat}
+       90          en_otro = any(f == FECHA for _, f in otros)
+       91          notas = []
+       92 -        if FECHA in fechas_plat:                              
+       93 -            if min(fechas_plat) < FECHA:                      
+       94 -                notas.append(f"DOC_CN en perfil también el {mi
+          -n(fechas_plat)} (¿republicación?)")                           
+       92 +        republicada = False                                   
+       93 +        if fechas_plat:                                       
+       94 +            primera = min(fechas_plat)                        
+       95 +            if primera == FECHA:                              
+       96 +                pass                                          
+       97 +            elif FECHA in fechas_plat:                        
+       98 +                # Re-emisión del DOC_CN por modificación (típi
+          +co de Euskadi): publicada antes                               
+       99 +                republicada = True                            
+      100 +            else:                                             
+      101 +                continue                                      
+      102          elif en_otro:
+       96 -            notas.append("DOC_CN del 24/11 solo en DOUE/BOE, n
+          -o en perfil")                                                 
+      103 +            notas.append("DOC_CN del 24/11 solo en DOUE/BOE, s
+          +in fecha en perfil")                                          
+      104          else:
+      105              continue
+      106          if eid in deleted:
+● Update(scripts\filtrar.py)
+  ⎿  Added 4 lines, removed 1 line
+      119              if importe_ok and not notas:
+      120                  borde.append(fila(r, motivos))
+      121              continue
+      122 +        if republicada:                                       
+      123 +            repub.append(fila(r, motivos, f"primera publicació
+          +n {min(fechas_plat)}; DOC_CN re-emitido el 24/11"))           
+      124 +            continue                                          
+      125          row = fila(r, motivos, " ; ".join(notas))
+      126          (dud if notas else cand).append(row)
+      127          full[eid] = r
+      125 -    for lst in (cand, dud, borde):                            
+      128 +    for lst in (cand, dud, borde, repub):                     
+      129          lst.sort(key=lambda x: (x["organo"] or "", x["expedien
+           te"] or ""))
+      130      write("candidatas.csv", cand)
+      131      write("dudosas.csv", dud)
+
+● Update(scripts\filtrar.py)
+  ⎿  Added 1 line
+      130      write("candidatas.csv", cand)
+      131      write("dudosas.csv", dud)
+      132      write("descartadas_borde.csv", borde)
+      133 +    write("excluidas_republicadas.csv", repub)                
+      134      (P / "candidatas.json").write_text(json.dumps(full, ensure
+           _ascii=False, indent=1), encoding="utf-8")
+      135 
+      136 
+
+● Mientras baja el ZIP de perfiles, repaso a mano las "borde" de agregadas
+  (fecha e importe OK pero sin CPV ni palabra clave), por si se escapa alguna:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Tras repasar a mano, solo dudo de una de las "borde": la que habla de
+  comunicación y gestión del entorno digital de Mobility Lab Vitoria (CPV
+  79340000), que reviso cuando tengamos los pliegos. Mientras tanto espero a que
+  termine el ZIP de perfiles. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Background command "Re-download full perfiles ZIP and validate" completed
+  (exit code 0)
+
+● ZIP de perfiles completo (116 ficheros). Parseo los dos feeds juntos y filtro:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Ya tengo los dos feeds con 53.054 expedientes: 23 candidatas automáticas, 1
+  dudosa y 8 excluidas por republicación. Ahora reviso las 337 "borde" con un
+  segundo filtro para buscar falsos negativos. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Solo queda una más para revisar en este segundo repaso: 2026-02 Mobility Lab 
+  Vitoria ("gestión del entorno digital"), que paso a dudosas. Ahora hago la
+  revisión manual de temática y guardo las decisiones con su motivo en un
+  fichero para que puedas cambiarlas. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Write(data\parsed\revision_manual.json)
+  ⎿  Wrote 28 lines to data\parsed\revision_manual.json
+      1 {
+      2  "_nota": "Decisión manual de temática sobre la salida de filtrar
+        .py. Clave = número final del entry_id. decision: incluir | exclu
+        ir | dudosa",
+      3  "20997668": {"exp": "CONMIX-0310/2026", "decision": "incluir", "
+        motivo": "Sistema de digitalización y clasificación (CPV 48/72)"}
+        ,
+      4  "21009438": {"exp": "2026/5/S806", "decision": "excluir", "motiv
+        o": "'Licencia' de uso de caseta municipal: no es software"},
+      5  "21009660": {"exp": "1216/2026", "decision": "excluir", "motivo"
+     … +24 lines (~3 KB) (ctrl+o to expand)
+
+● Ajusto la descarga de pliegos para que tire de la revisión (incluir y dudosas)
+  y la lanzo:
+
+● Update(scripts\descargar_pliegos.py)
+  ⎿  Added 5 lines, removed 1 line
+      41 
+      42 
+      43  def main(only=None):
+      44 -    cands = json.loads((ROOT / "data/parsed/candidatas.json").r
+         -ead_text(encoding="utf-8"))                                    
+      44 +    entries = json.loads((ROOT / "data/parsed/entries.json").re
+         +ad_text(encoding="utf-8"))                                     
+      45 +    rev = json.loads((ROOT / "data/parsed/revision_manual.json"
+         +).read_text(encoding="utf-8"))                                 
+      46 +    keep = {k for k, v in rev.items() if not k.startswith("_") 
+         +and v["decision"] != "excluir"}                                
+      47 +    cands = {eid: r for eid, r in entries.items() if eid.rsplit
+         +("/", 1)[-1] in keep}                                          
+      48 +    print(f"{len(cands)} expedientes")                         
+      49      for eid, r in cands.items():
+      50          if only and r.get("expediente") not in only:
+      51              continue
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bajados los pliegos de 18 de 19 expedientes; ahora compruebo si el texto es
+  extraíble y reviso el de la AMT de Galicia, que no trae documentos en el XML. 
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Todos los PDF tienen texto; lo que no se ha convertido son modelos en
+  Word/Excel que no hacen falta para la ficha. Para la AMT de Galicia busco los
+  pliegos en contratosdegalicia:
+
+  Searched for 1 pattern, ran 4 shell commands (ctrl+o to expand)
+
+● Los pliegos de Galicia están tras un reCAPTCHA, así que quedan marcados como
+  pendientes de descarga manual. Para los otros 18 voy a escribir un buscador
+  que devuelva fragmentos con documento y página para citar cada dato. · summary
+
+● Write(scripts\buscar.py)
+  ⎿  Wrote 59 lines to scripts\buscar.py
+       1 """Busca en los textos extraídos de un expediente y muestra frag
+         mentos con [DOC p.N].
+       2 
+       3 Uso:
+       4   python scripts/buscar.py <carpeta_pliegos> <seccion|regex> [ve
+         ntana] [max]
+       5   seccion: objeto | precio | criterios | baja | plazo | pagina:<
+         DOC>:<n>[-m]
+       6 """
+       7 import json
+     … +52 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Leer páginas enteras gasta demasiado contexto, así que voy a trabajar por
+  fragmentos. Sigo con Antequera (2026CONTRA000112):
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Con esto tengo Antequera completo. Antes de seguir saco del XML los datos base
+  de las 19: plazo, enlace e importes.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● El XML de la AMT de Galicia pone 29.040 € como sin IVA, pero 24.000 × 1,21 da
+  exactamente esa cifra, así que algunas plataformas parecen meter el importe
+  con IVA. Voy a comprobarlo para no perder licitaciones de entre 70.000 y
+  84.700 €. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Solo Galicia (contratosdegalicia) muestra la discrepancia: el XML trae siempre
+  el valor estimado × 1,21, sin que se pierda ninguna licitación TIC relevante.
+  Guardo la extracción de Antequera en JSON con las fuentes, para generar
+  después las fichas y el Excel. · summary
+
+● Write(data\parsed\extraccion\2026CONTRA000112.json)
+  ⎿  Wrote 20 lines to data\parsed\extraccion\2026CONTRA000112.json
+      1 {
+      2  "entry": "21009461",
+      3  "objeto": {"texto": "Contrato mixto de suministro y servicios: s
+        uscripción por tres años de 3 licencias de Autodesk Architecture,
+         Engineering and Construction Collection para el Departamento de 
+        Urbanismo (implantación de la metodología BIM), más el servicio d
+        e instalación y soporte técnico durante ese periodo. El soporte i
+        ncluye resolución de incidencias por teléfono, chat, correo o esc
+        ritorio remoto y acceso a la base de conocimiento del proveedor."
+        , "fuente": "PCAP p.1 (cl. 1.1) y p.4 (cl. 4)"},
+     … +17 lines (ctrl+o to expand)
+
+● Sigo con Calvià 2000 (2026-065):
+
+  Ran 3 shell commands (ctrl+o to expand)
+● Write(data\parsed\extraccion\2026-065.json)
+  ⎿  Wrote 26 lines to data\parsed\extraccion\2026-065.json
+      1 {
+      2  "entry": "21009401",
+      3  "objeto": {"texto": "Contrato mixto de suministro en SaaS de A3I
+        NNUVA Laboral-Nóminas (hasta 800 trabajadores) con módulo de form
+        ación y módulo WebServices, para 8 usuarios concurrentes. Incluye
+         análisis funcional, configuración, puesta en marcha y migración 
+        completa de datos desde A3EQUIPO. Además, mantenimiento anual con
+         actualizaciones (incluidos cambios legales), atención al usuario
+        , soporte de incidencias (L-V 9:00-16:00 como mínimo) y formación
+        . Se exige ser Partner Gold de Wolters Kluwer, con ISO 9001, 1400
+     … +24 lines (~3 KB) (ctrl+o to expand)
+
+● Universidad de Sevilla (26/ANT/59252):
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Write(data\parsed\extraccion\26_ANT_59252.json)
+  ⎿  Wrote 22 lines to data\parsed\extraccion\26_ANT_59252.json
+      1 {
+      2  "entry": "21009788",
+      3  "docs": {"PCAP": "03 PCAP.pdf", "PPT": "06 PPT.pdf", "ANEXOS": "
+        04 ANEXOS PCAP.pdf (fichero OTRO_3)"},
+      4  "objeto": {"texto": "Suministro de la licencia Signals ChemDraw 
+        University Edition Medium (151 a 300 usuarios) con mantenimiento 
+        y soporte durante un año, para docencia en varios centros de la U
+        niversidad de Sevilla. Es una renovación: la licencia actual estu
+        vo vigente del 11/11/2025 al 10/11/2026. Incluye soporte técnico 
+        telefónico y actualizaciones automáticas de versión durante la vi
+     … +19 lines (~2 KB) (ctrl+o to expand)
+
+● Santander, DocuWare (310/26):
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Write(data\parsed\extraccion\310_26.json)
+  ⎿  Wrote 25 lines to data\parsed\extraccion\310_26.json
+      1 {
+      2  "entry": "21009809",
+      3  "docs": {"PCAP": "Pliego de cláusulas administrativas particular
+        es.pdf (pliego tipo)", "PPT": "Pliego de prescripciones técnicas.
+        pdf", "CUADRO": "Cuadro de características.pdf (fichero OTRO_1)"}
+        ,
+      4  "objeto": {"texto": "Suministro (renovación, actualización y der
+        echos de uso) de licencias DocuWare para dar continuidad a la pla
+        taforma de gestión documental on-premise ya implantada: archivado
+        , captura con Desktop Apps, procesamiento automático, Autoindex, 
+     … +22 lines (~3 KB) (ctrl+o to expand)
+
+● Madrid, clubs de lectura virtuales (300/2026/00590):
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● La fórmula del precio de Madrid no sale en el texto (seguramente es una
+  imagen). En lugar de suponerla, renderizo la página para verla:
+
+  Read 2 files, ran 2 shell commands · 2 failed (ctrl+o to expand)
+
+● Confirmado en la imagen: Y = M × X / K. Lo apunto como "fórmula en imagen,
+  verificada visualmente".
+
+● Write(data\parsed\extraccion\300_2026_00590.json)
+  ⎿  Wrote 23 lines to data\parsed\extraccion\300_2026_00590.json
+      1 {
+      2  "entry": "21009879",
+      3  "objeto": {"texto": "Arrendamiento de una plataforma de gestión 
+        de clubes de lectura virtual para las bibliotecas municipales de 
+        Madrid. Incluye salas de lectura, las licencias de libros electró
+        nicos necesarias y el mantenimiento. La plataforma debe aportar s
+        oftware, hardware y comunicaciones para alojar y prestar ebooks, 
+        con acceso web por URL con usuario y contraseña, anonimización de
+         participantes, disponibilidad 24x7 y compatibilidad con todos lo
+        s navegadores. También se exige asistencia técnica con tiempos má
+     … +21 lines (~3 KB) (ctrl+o to expand)
+
+● Burgos, control de presencia (2026000129/SERV/HAC):
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Write(data\parsed\extraccion\2026000129_SERV_HAC.json)
+  ⎿  Wrote 20 lines to data\parsed\extraccion\2026000129_SERV_HAC.json
+      1 {
+      2  "entry": "21008927",
+      3  "objeto": {"texto": "Servicio de mantenimiento, soporte técnico 
+        y actualización de dos sistemas del Ayuntamiento de Burgos, en 2 
+        lotes. Lote 1: firma electrónica biométrica VIDsigner (Validated 
+        ID), CPV 72500000/72200000. Lote 2: aplicación de control de pres
+        encia Evalos 8 (Primion-Digitek) y sus tabletas de fichaje, CPV 7
+        2267000. El alcance detallado está en el PPT.", "fuente": "PCAP p
+        .3 (ap. 1, lotes)"},
+      4  "precio": {
+     … +16 lines (ctrl+o to expand)
+
+● Parlamento Vasco (962/2026):
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● El Parlamento Vasco es mantenimiento hardware on-site (servidores Huawei,
+  cintas IBM, centralita Mitel, HPE SimpliVity), no desarrollo de software. Lo
+  marco como temática dudosa, pero dejo la ficha hecha. · summary
+
+● Write(data\parsed\extraccion\962_2026.json)
+  ⎿  Wrote 21 lines to data\parsed\extraccion\962_2026.json
+      1 {
+      2  "entry": "20997611",
+      3  "objeto": {"texto": "Mantenimiento on-site de equipos y aplicaci
+        ones informáticas del Parlamento Vasco (Vitoria-Gasteiz), en 4 lo
+        tes. Lote 1: 4 servidores Huawei RH2288H (hardware, respuesta en 
+        8 h laborables). Lote 2: librerías de cintas IBM TS3200 (×2) y TS
+        4300. Lote 3: centralita Shoretel/Mitel con sus aplicaciones de v
+        oz y una bolsa de 10 h. Lote 4: HPE SimpliVity. Incluye diagnósti
+        co, repuestos, intervención presencial y escalado telefónico 8x5.
+        ", "fuente": "PCAP p.5 (ap. 1.1-1.2); PPT p.2-3"},
+     … +18 lines (ctrl+o to expand)
+
+● Vitoria-Gasteiz, CA-PLEX (2026/CO_SSUM/0046):
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Write(data\parsed\extraccion\2026_CO_SSUM_0046.json)
+  ⎿  Wrote 22 lines to data\parsed\extraccion\2026_CO_SSUM_0046.json
+      1 {
+      2  "entry": "20997613",
+      3  "objeto": {"texto": "Renovación del soporte y mantenimiento de 1
+        0 licencias perpetuas CA Plex 7, propiedad del Ayuntamiento de Vi
+        toria-Gasteiz (soporte actual vigente hasta 12/2026), hasta el 31
+        /12/2029. El Ayuntamiento tiene aplicaciones desarrolladas en CA 
+        Plex 7.2.x que necesitan seguir manteniéndose.", "fuente": "PPT p
+        .2 (ap. 1-2)"},
+      4  "precio": {
+      5   "sin_iva": "44.628,09 €", "sin_iva_fuente": "PCAP p.6 (carátula
+     … +18 lines (~2 KB) (ctrl+o to expand)
+
+● Diputació de Tarragona, GLPI (8004330008-2026-0011604):
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● La fórmula del precio de Tarragona sale desordenada en el texto, así que la
+  miro en imagen. También leo el resto del Annex XII:
+
+  Read 2 files, ran 2 shell commands (ctrl+o to expand)
+
+● Fórmula confirmada en imagen: Pv = [1 − ((Ov − Om)/IL) × (1/VP)] × P, con VP =
+  1 e IL = 57.600 €.
+
+● Write(data\parsed\extraccion\8004330008-2026-0011604.json)
+  ⎿  Wrote 25 lines to data\parsed\extraccion\8004330008-2026-0011604.json
+      1 {
+      2  "entry": "20997641",
+      3  "objeto": {"texto": "Suministro de la plataforma GLPI (helpdesk 
+        e inventario TI) en SaaS, con suscripción de licencias de product
+        os GLPI y su mantenimiento y soporte, para la Diputació de Tarrag
+        ona y los Consells Comarcals del Camp de Tarragona, Terres de l'E
+        bre y Baix Penedès. Las mejoras puntuables incluyen plugins de IA
+         (automatización de tickets, asistente virtual, mantenimiento pre
+        dictivo), control remoto integrado, integración con SITMUN por AP
+        I, analítica y notificaciones push o app móvil para técnicos.", "
+     … +23 lines (~4 KB) (ctrl+o to expand)
+
+● Àrea Metropolitana de Barcelona (914787/26):
+
+  Read 1 file, ran 3 shell commands (ctrl+o to expand)
+
+● Write(data\parsed\extraccion\914787_26.json)  ⎿  Wrote 20 lines to data\parsed\extraccion\914787_26.json
+      1 {
+      2  "entry": "20997661",
+      3  "objeto": {"texto": "Suministro de suscripciones de software BIM
+         para el AMB (metodología BIM en actuaciones de arquitectura): BI
+        Mcollab Zoom Pro (2 licencias flotantes o concurrentes) y BIMcoll
+        ab Nexus Premium Plan (50 usuarios), durante 36 meses. Es la reno
+        vación de las suscripciones actuales (detección de colisiones, ge
+        stión de incidencias en BCF y colaboración en Nexus). El adjudica
+        tario debe ser distribuidor autorizado por KUBUS B.V.", "fuente":
+         "PPT p.1-2; PCAP p.5 (cl. 4.6)"},
+     … +17 lines (ctrl+o to expand)
+
+● Ajuntament de Reus (CONMIX-0310/2026):
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Write(data\parsed\extraccion\CONMIX-0310_2026.json)
+  ⎿  Wrote 22 lines to data\parsed\extraccion\CONMIX-0310_2026.json
+      1 {
+      2  "entry": "20997668",
+      3  "objeto": {"texto": "Suministro de dos soluciones basadas en IA 
+        para el Ajuntament de Reus. (1) Sistema de digitalización y clasi
+        ficación automática con IA del archivo en papel de RR. HH., con f
+        uncionamiento y soporte en la nube durante 1 año mientras el pers
+        onal de RR. HH. digitaliza. (2) Asistente virtual web o chatbot c
+        onversacional integrado en el espacio laboral de la intranet muni
+        cipal, que responde consultas sobre normativa, instrucciones y co
+        nvenio a partir de la documentación cargada. Incluye integración 
+     … +20 lines (~3 KB) (ctrl+o to expand)
+
+● CCMA, Red Hat (2611MS04):
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Write(data\parsed\extraccion\2611MS04.json)
+  ⎿  Wrote 20 lines to data\parsed\extraccion\2611MS04.json
+      1 {
+      2  "entry": "20997733",
+      3  "objeto": {"texto": "Renovación por un año más de las suscripcio
+        nes de licencias Red Hat de la CCMA: 17 suscripciones de Red Hat 
+        Enterprise Linux Server Standard (nodos físicos o virtuales) repa
+        rtidas en 7 contratos Red Hat, y 1 de Red Hat JBoss Enterprise Ap
+        plication Platform de 16 núcleos. Todas tienen mantenimiento hast
+        a el 14/01/2027.", "fuente": "PPT p.1 (ap. 1-2); PCAP p.18 (quadr
+        e, ap. A)"},
+      4  "precio": {
+     … +16 lines (ctrl+o to expand)
+
+● Institut de Cultura de Barcelona, oficina técnica web (006_26001719):
+
+  Read 1 file, ran 5 shell commands (ctrl+o to expand)
+
+● Write(data\parsed\extraccion\006_26001719.json)
+  ⎿  Wrote 26 lines to data\parsed\extraccion\006_26001719.json
+      1 {
+      2  "entry": "20997736",
+      3  "objeto": {"texto": "Servicio de oficina técnica especializada p
+        ara planificar, coordinar y hacer seguimiento de los proyectos we
+        b, aplicaciones y otros servicios digitales para la ciudadanía de
+        l Institut de Cultura de Barcelona (ICUB). También da apoyo técni
+        co en el análisis, definición y validación de soluciones tecnológ
+        icas. Incluye la coordinación global de los proyectos web, mecani
+        smos de seguimiento y control, y coordinación con los equipos int
+        ernos y los servicios municipales. Se retribuye por precios unita
+     … +24 lines (~4 KB) (ctrl+o to expand)
+
+● Llevo 13 de 18 fichas extraídas. Solo quedan las dudosas: Menorca, RTVE,
+  Presidència, Mobility Lab y Coria. Antes de extraerlas completas miro si de
+  verdad encajan en la temática.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Tras revisar los PPT, excluyo PR-2027-50 (revisión manual de documentos, no
+  TIC) y S-04790-2026 (fibra y firewall, telecomunicaciones). Ahora miro el
+  apartado 3.7 del Mobility Lab, junto con los lotes de Menorca. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+  ⎿  Interrupted · What should Claude do instead?
+
+❯ Continua                                                                      
+
+● Seguiré con la revisión temática. Marco LIC_000014/2026 y 2026-02 como
+  dudosos, excluyo PR-2027-50 y S-04790-2026, y 962/2026 queda dudoso también. 
+  · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Ahora el JSON de Galicia, que no tiene pliegos (solo datos del XML, marcado
+  como pendiente), y el script que genera las fichas y el Excel:
+
+● Write(data\parsed\extraccion\PcPG_2026_829652.json)
+  ⎿  Wrote 19 lines to data\parsed\extraccion\PcPG_2026_829652.json
+      1 {
+      2  "entry": "20997632",
+      3  "pendiente": "Pliegos NO descargados: contratosdegalicia.gal pro
+        tege la descarga con reCAPTCHA. Hay que bajar a mano el PCAP y el
+         PPT en castellano (en https://www.contratosdegalicia.gal/licitac
+        ion?N=829652 → Documentos → Pregos) y dejarlos en pliegos/PcPG_20
+        26_829652/",
+      4  "objeto": {"texto": "No consta (falta el pliego). Título en el X
+        ML: 'AMT-2027-0009: Contratación del suministro de las suscripcio
+        nes del software comercial…'", "fuente": "XML PLACSP"},
+     … +15 lines (ctrl+o to expand)
+
+● Write(scripts\generar_salida.py)
+  ⎿  Wrote 153 lines to scripts\generar_salida.py
+       1 """Genera fichas/*.md y salida/licitaciones_2026-11-24.xlsx a pa
+         rtir de:
+       2   data/parsed/entries.json, revision_manual.json, extraccion/*.j
+         son, deleted/excluidas csv.
+       3 """
+       4 import csv
+       5 import json
+       6 import re
+       7 from pathlib import Path
+       8 
+     … +145 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Antes de cerrar, compruebo automáticamente que cada fecha de cierre que copié
+  a mano coincide con el XML y que los puntos del baremo suman 100:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Te he sacado 13 licitaciones del 24/11/2026 que encajan, más 4 dudosas en
+  lista aparte. Las fechas de cierre que copié coinciden con las del XML y los
+  baremos suman 100 en las 12 que tienen pliego. Una sigue incompleta: la de
+  Galicia, cuyos pliegos no he podido bajar.
+
+  Las 13 incluidas (cada una con su ficha en fichas/):
+
+  ┌─────────────────────────┬─────────────────────────┬───────────┬─────────┐
+  │       Expediente        │         Órgano          │  Sin IVA  │ Cierre  │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │                         │ Ajuntament de Reus      │ 28.181,76 │ 09/12   │
+  │ CONMIX-0310/2026        │ (digitalización con IA  │  €        │ 23:59   │
+  │                         │ + chatbot)              │           │         │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │ 2026CONTRA000112        │ Ayto. Antequera         │ 33.600 €  │ 09/12   │
+  │                         │ (Autodesk AEC)          │           │ 23:59   │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │ 2026-065                │ Calvià 2000 (A3INNUVA   │ 60.450 €  │ 09/12   │
+  │                         │ en SaaS)                │           │ 23:59   │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │ 914787/26               │ Àrea Metropolitana de   │ 32.793 €  │ 09/12   │
+  │                         │ Barcelona (BIMcollab)   │           │ 14:00   │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │ 2611MS04                │ CCMA (Red Hat)          │ 22.000 €  │ 09/12   │
+  │                         │                         │           │ 13:00   │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │ 26/ANT/59252            │ Universidad de Sevilla  │ 21.098 €  │ 10/12   │
+  │                         │ (ChemDraw)              │           │ 18:00   │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │ 310/26                  │ Ayto. Santander         │ 23.170 €  │ 10/12   │
+  │                         │ (DocuWare)              │           │ 23:59   │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │                         │ Ayto. Burgos (firma     │           │ 10/12   │
+  │ 2026000129/SERV/HAC     │ biométrica + control de │ 25.200 €  │ 23:59   │
+  │                         │  presencia)             │           │         │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │ 300/2026/00590          │ Ayto. Madrid (clubes de │ 28.820,96 │ 11/12   │
+  │                         │  lectura virtual)       │  €        │ 23:59   │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │                         │ AMTEGA Galicia          │           │ 11/12   │
+  │ PcPG/2026/829652        │ (suscripciones de       │ ≈24.000 € │ 14:00   │
+  │                         │ software)               │           │         │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │ 2026/CO_SSUM/0046       │ Ayto. Vitoria (CA Plex) │ 44.628,09 │ 16/12   │
+  │                         │                         │  €        │ 14:00   │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │                         │ Institut de Cultura de  │ 57.953,80 │ 28/12   │
+  │ 006_26001719            │ Barcelona (oficina      │  €        │ 12:00   │
+  │                         │ técnica web)            │           │         │
+  ├─────────────────────────┼─────────────────────────┼───────────┼─────────┤
+  │ 8004330008-2026-0011604 │ Diputació de Tarragona  │ 57.600 €  │ 02/12   │
+  │                         │ (GLPI con IA)           │           │ 14:00   │
+  └─────────────────────────┴─────────────────────────┴───────────┴─────────┘
+
+  Dudosas:
+  - Coria del Río: son 675.000 € en 5 lotes y alguno no llega a 70.000 €.
+  - Menorca LIC_000014: de 7 lotes, solo el de AutoCAD LT es software; el resto
+    es hardware.
+  - Mobility Lab Vitoria: es un servicio de comunicación que incluye mantener y
+    mejorar su web.
+  - Parlamento Vasco: mantenimiento de hardware on-site.
+
+  De estas cuatro, solo el Parlamento Vasco tiene ficha completa; las demás
+  llevan los datos del XML y el motivo.
+
+  Lo que más afecta a la comparación con la lista real:
+  - Fecha de publicación: el País Vasco, y algunos perfiles de la Plataforma,
+    vuelven a emitir el DOC_CN cada vez que modifican el anuncio. Tomo como
+    fecha de publicación la primera vez que el DOC_CN aparece en el perfil del
+    contratante. Con eso salen 8 expedientes que se publicaron antes del 24 y
+    que parecerían de ese día. Están en la hoja "Excluidas (republicadas)" por
+    si el criterio de la lista real es otro.
+  - Importes de Galicia: en ese campo el XML de contratosdegalicia trae el
+    importe con IVA. Lo he comprobado y ese día no se pierde ninguna licitación
+    por esto.
+  - Exclusiones a mano: quité 8 que pasaban el filtro automático pero no son del
+    tema, por ejemplo una "licencia de uso" de una caseta municipal. El motivo
+    de cada una está en data/parsed/revision_manual.json.
+  - Revisión de las borde: repasé las 337 que cumplían fecha e importe pero no
+    temática. Solo rescaté la de Mobility Lab.
+
+  Pendiente o a revisar:
+  - Galicia (AMTEGA): los pliegos están detrás de un reCAPTCHA y no lo he
+    saltado. Si los bajas a mano a pliegos/PcPG_2026_829652/, completo la ficha.
+    Mientras tanto, todo lo que no viene en el XML aparece como "No consta".
+  - Burgos: la fórmula del precio, tal como está escrita en el PCAP (p.8), da
+    más puntos a quien menos baja. Lo he copiado literal y lo dejo señalado.
+  - Fórmulas en imagen: en Madrid, Tarragona, AMB e ICUB la fórmula era una
+    imagen. La he leído en pantalla; las capturas están en pliegos/_img/.
+
+  Cada dato de las fichas cita el documento y la página del PDF de donde sale.
+  El Excel tiene las hojas Licitaciones, Dudosas, las dos de excluidas y una de
+  Metodología.
+
+  Archivos:
+  - salida/licitaciones_2026-11-24.xlsx
+  - fichas/ (14 fichas)
+  - scripts/ (parse_feeds.py, filtrar.py, descargar_pliegos.py, buscar.py,
+    generar_salida.py)
+
+✻ Crunched for 1m 26s · done 21:24
+
+❯ Dame el enlace directo de la licitación de Galicia (PcPG_2026_829652) para    
+  bajar los pliegos a mano                                                      
+
+● Este es el enlace que trae el propio XML de la Plataforma:
+
+  https://www.contratosdegalicia.gal/licitacion?N=829652
+
+  En esa página:
+  1. Abre la pestaña Documentos.
+  2. En el apartado Pregos, baja estos dos (son las versiones en castellano):
+     - Cláusulas administrativas - Versión en castelán (PCAP, .pdf de 512,89 KB)
+     - Prego de prescripcións técnicas ou documento técnico - Versión en 
+       castelán (PPT, .pdf de 125,54 KB)
+  3. Te recomiendo bajar también:
+     - Anexos PCAP castelán (.pdf de 553,62 KB), porque a veces el baremo o el
+       cuadro resumen están ahí.
+     - Corrección de erros da Resolución de aprobación (.pdf de 64,12 KB), por
+       si cambia algún importe o plazo.
+
+  Cada enlace de descarga hace una comprobación reCAPTCHA invisible. En un
+  navegador normal no deberías tener que hacer nada.
+
+  Déjalos en pliegos/PcPG_2026_829652/ con el nombre que quieras y avísame.
+  Extraigo el texto por página, relleno la ficha y regenero el Excel.
+
+✻ Churned for 6s · done 21:31
+
+❯ Muy buen trabajo.  Además tienes descargado el documento en la carpeta de     
+  descargas                                                                     
+  Te digo cómo lo dejamos:                                                      
+                                                                                
+  Parlamento Vasco: fuera, a excluidas por temática.                            
+  Coria, Menorca y Mobility Lab: se quedan en dudosas, pero en cada una pon qué 
+  lote o parte encajaría en el tema y su importe.                               
+  Las republicadas: de acuerdo con tu criterio, mantenlo así.                   
+  Galicia: te he dejado los pliegos en pliegos/PcPG_2026_829652/, completa la   
+  ficha.                                                                        
+  Burgos: me extraña esa fórmula. Mira la página 8 como imagen, no como texto,  
+  por si pdftotext ha descolocado algo. Si de verdad está así en el pliego,     
+  déjalo literal y señalado.                                                    
+                                                                                
+  Luego quiero una revisión hecha por un subagente que no haya hecho las        
+  fichas: que el importe con IVA cuadre, que los puntos del baremo sumen 100,   
+  que la fecha de cierre coincida con la del XML (si hay rectificación, manda   
+  la última) y que compruebe 3 datos al azar de cada ficha en la página citada. 
+  Que corrija lo que falle y me lo deje en salida/verificacion.md.              
+                                                                                
+  Y para terminar, además del excel, sácame un salida/resultado.html que se     
+  pueda abrir directamente: criterios arriba, tabla resumen y una ficha por     
+  licitación con los 4 bloques. Dime cuántas quedan en la lista principal.      
+
+  Listed 1 directory (ctrl+o to expand)
+
+● Los pliegos están en la carpeta (PCAP, PPT y anexos en castellano), y como
+  Descargas no tiene PDFs de esta licitación, trabajo con los de pliegos/.
+  Extraigo ahora el texto. · summary
+
+  Ran 4 shell commands · 1 failed (ctrl+o to expand)
+
+● La fórmula de precio de Galicia también sale rota en el texto (raíces o
+  potencias). La miro en imagen:
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+● Fórmula confirmada: Vi = 100 × (Bi/Be)^(1/(8−n)) si hay de 2 a 5 ofertas, y
+  ^(1/2) si hay más de 5. Sigo con baja temeraria, pago, cierre y objeto:
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Write(data\parsed\extraccion\PcPG_2026_829652.json)
+  ⎿  Added 16 lines, removed 14 lines
+       1  {
+       2   "entry": "20997632",
+       3 - "pendiente": "Pliegos NO descargados: contratosdegalicia.gal p
+         -rotege la descarga con reCAPTCHA. Hay que bajar a mano el PCAP 
+         -y el PPT en castellano (en https://www.contratosdegalicia.gal/l
+         -icitacion?N=829652 → Documentos → Pregos) y dejarlos en pliegos
+         -/PcPG_2026_829652/",                                           
+       4 - "objeto": {"texto": "No consta (falta el pliego). Título en el
+         - XML: 'AMT-2027-0009: Contratación del suministro de las suscri
+         -pciones del software comercial…'", "fuente": "XML PLACSP"},    
+       3 + "docs": {"PCAP": "FAC829652_1.pdf (Cláusulas administrativas, 
+         +castellano)", "PPT": "FTC829652_1.pdf (Prescripciones técnicas,
+         + castellano)", "ANEXOS": "FO829652_3.pdf (Anexos PCAP, castella
+         +no; fichero OTRO_1)"},                                         
+       4 + "objeto": {"texto": "Suministro de las suscripciones del softw
+         +are comercial Invox Medical de dictado por voz y textualización
+         + para el Instituto de Medicina Legal de Galicia (IMELGA), duran
+         +te 3 anualidades (2027-2029). El software incluye transcripción
+         + automática de audio a texto en tiempo real, generación asistid
+         +a de informes estructurados con IA, modelos lingüísticos por es
+         +pecialidad médico-legal y transcripción de entrevistas con iden
+         +tificación de interlocutores, también desde el móvil. Es la ren
+         +ovación de la solución ya implantada en 2025 mediante contrato 
+         +menor. Incluye instalación, puesta en marcha y soporte técnico.
+         +", "fuente": "PPT p.3-4 (ap. 1); PCAP p.1 (ap. 1.1); PPT p.2 (í
+         +ndice)"},                                                      
+       5   "precio": {
+       6 -  "sin_iva": "No consta en el pliego. El XML trae 29.040 € como
+         - 'sin IVA', pero coincide con el valor estimado × 1,21, así que
+         - es probable que sean 24.000 € sin IVA y 29.040 € con IVA (SIN 
+         -VERIFICAR)", "sin_iva_fuente": "XML PLACSP (TaxExclusiveAmount 
+         -/ EstimatedOverallContractAmount)",                            
+       7 -  "con_iva": "No consta (probablemente 29.040 €, sin verificar)
+         -", "con_iva_fuente": "XML PLACSP",                             
+       8 -  "valor_estimado": "24.000 €", "valor_estimado_fuente": "XML P
+         -LACSP",                                                        
+       9 -  "duracion": "No consta", "duracion_fuente": "-",             
+      10 -  "prorrogas": "No consta", "prorrogas_fuente": "-",           
+      11 -  "forma_pago": "No consta", "forma_pago_fuente": "-"          
+       6 +  "sin_iva": "24.000,00 € (licencia Invox Medical: 1 unidad × 8
+         +.000 €/año × 3 anualidades)", "sin_iva_fuente": "PCAP p.2 (ap. 
+         +2.1) y p.3 (ap. 2.5)",                                         
+       7 +  "con_iva": "29.040,00 € (IVA 5.040,00 €). Anualidades con IVA
+         +: 9.680 € en 2027, 2028 y 2029", "con_iva_fuente": "PCAP p.2-3 
+         +(ap. 2.2-2.3) y p.4 (ap. 3)",                                  
+       8 +  "valor_estimado": "24.000,00 € (sin prórroga ni modificación)
+         +", "valor_estimado_fuente": "PCAP p.3 (ap. 2.4)",              
+       9 +  "duracion": "3 años desde la activación de las suscripciones 
+         +(fecha del acta de recepción). Activación de la primera anualid
+         +ad al terminar la suscripción vigente (01/05/2027), o en 48 h d
+         +esde la aceptación de la adjudicación si ya hubiera vencido. Tr
+         +amitación anticipada de gasto", "duracion_fuente": "PCAP p.7 (a
+         +p. 16.1); p.1",                                                
+      10 +  "prorrogas": "No", "prorrogas_fuente": "PCAP p.1 y p.3 (ap. 2
+         +.4)",                                                          
+      11 +  "forma_pago": "3 facturas, una por anualidad, cuando se confi
+         +rme la activación anual del software. Datos de facturación elec
+         +trónica en el Anexo V (AMTEGA, NIF Q1500382E)", "forma_pago_fue
+         +nte": "PCAP p.9 (ap. 21.2); Anexos p.19 (Anexo V)"             
+      12   },
+      13 - "criterios": [],                                              
+      14 - "formula_precio": {"texto": "No consta (falta el PCAP)", "fuen
+         -te": "-"},                                                     
+      15 - "baja_temeraria": {"texto": "No consta (falta el PCAP)", "fuen
+         -te": "-"},                                                     
+      16 - "cierre": {"fecha_hora": "11/12/2026 14:00", "fecha_fuente": "
+         -XML PLACSP", "lugar": "No consta en los pliegos. Por la platafo
+         -rma de origen, previsiblemente electrónica en contratosdegalici
+         -a.gal (sin verificar)", "lugar_fuente": "XML PLACSP (enlace a c
+         -ontratosdegalicia)"},                                          
+      17 - "procedimiento": "Abierto simplificado (XML proc=9)",         
+      18 - "observaciones": ["En la ficha de contratosdegalicia figuran: 
+         -memoria justificativa, aprobación del expediente, PCAP gl/es, P
+         -PT gl/es, corrección de errores de la resolución de aprobación 
+         -y anexos del PCAP, todos con fecha 24/11/2026 13:25"]          
+      13 + "criterios": [                                                
+      14 +  {"criterio": "Precio (único criterio)", "puntos": "100", "cal
+         +culo": "1 oferta: 100 puntos. De 2 a 5 ofertas: Vi = 100 × (Bi/
+         +Be)^(1/(8−n)). Más de 5: Vi = 100 × (Bi/Be)^(1/2). Bi = baja de
+         + la oferta, Be = baja de la más económica, n = n.º de ofertas a
+         +dmitidas", "fuente": "PCAP p.6 (ap. 8.1.2); fórmula en imagen, 
+         +verificada visualmente"}                                       
+      15 + ],                                                            
+      16 + "formula_precio": {"texto": "Vi = 100 × (Bi/Be)^(1/(8−n)) con 
+         +2-5 ofertas, o ^(1/2) con más de 5 (curva cóncava sobre la baja
+         +)", "fuente": "PCAP p.6 (imagen)"},                            
+      17 + "baja_temeraria": {"texto": "Presunción de temeridad si la baj
+         +a (Bi) supera en 10 o más puntos porcentuales la 'baja de refer
+         +encia' (Br). Br es la media de las bajas que están dentro de la
+         + media ± una desviación típica (Bm−σ ≤ Bi ≤ Bm+σ); con pocas of
+         +ertas no se aplica la desviación típica. Procedimiento del art.
+         + 149.4 LCSP", "fuente": "PCAP p.8 (ap. 19.1); p.32 (cl. 7.3)"},
+      18 + "cierre": {"fecha_hora": "11/12/2026 14:00", "fecha_fuente": "
+         +XML PLACSP. El PCAP fija las 14:00 del día que indique la publi
+         +cación oficial en SILEX (p.7, ap. 13.1)", "lugar": "Solo electr
+         +ónica por el Sistema de Licitación Electrónica de la Xunta de G
+         +alicia (SILEX): www.conselleriadefacenda.es/silex", "lugar_fuen
+         +te": "PCAP p.7 (ap. 13.1 y 14.1)"},                            
+      19 + "procedimiento": "Abierto simplificado sumario (art. 159.6 LCS
+         +P), ordinaria con tramitación anticipada, no SARA, sin lotes (P
+         +CAP p.1 y p.5)",                                               
+      20 + "observaciones": ["En el XML de PLACSP el campo 'sin IVA' trae
+         + 29.040 €, que es el importe CON IVA. El PCAP confirma 24.000 €
+         + sin IVA", "No se exige solvencia (PCAP p.5, ap. 7)", "No se ha
+         + revisado la 'Corrección de errores de la Resolución de aprobac
+         +ión' (no estaba entre los ficheros descargados)", "Incluye IA e
+         +xplícita (informes asistidos)"]                                
+      21  }
+
+● Galicia completada. Ahora Burgos: miro la página 8 del PCAP como imagen.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● La fórmula del pliego es Pi = Pmax (Ofx/Ofi), tal como aparece en la imagen;
+  no hay error de extracción, así que la dejo literal y señalada para
+  verificarla visualmente. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Burgos ya tiene la fórmula literal y señalada; ahora reviso qué parte de las
+  dudosas corresponde a cada una, empezando por los lotes de Coria y si Mobility
+  Lab da un importe aparte para la web. · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Los únicos datos de las dudosas son: Coria encaja solo en el Lote 5 (96.038,57
+  € sin IVA), Menorca en el Lote 4 (1.500 € sin IVA / 1.815 € con IVA) y
+  Mobility Lab no tiene importe propio para la parte web. Lo guardo en la
+  revisión y saco al Parlamento Vasco. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Actualizo el generador para que en la hoja de Dudosas salga la parte que
+  encaja, y borro la ficha del Parlamento:
+
+● Update(scripts\generar_salida.py)
+  ⎿  Added 1 line, removed 1 line
+      111                  rest = [""] * 7 + [fin, "", ""]
+      112              ws.append([r["expediente"], r["organo"], r["title"
+           ], r["link"], r["feed"], *vals,
+      113                         r.get("importe_sin_iva"), r.get("import
+           e_con_iva"), r.get("valor_estimado"), *rest,
+      114 -                       (d or {}).get("pendiente") or v["motivo
+          -"]])                                                          
+      114 +                       encaja_txt(v) or (d or {}).get("pendien
+          +te") or v["motivo"]])                                         
+      115          widths = [22, 30, 50, 30, 10, 22, 22, 22, 12, 12, 12,
+           25, 20, 35, 60, 50, 35, 40, 18, 35, 30, 45]
+      116          for i, w in enumerate(widths):
+      117              ws.column_dimensions[ws.cell(1, i + 1).column_lett
+           er].width = w
+
+● Update(scripts\generar_salida.py)
+  ⎿  Added 8 lines
+      34      return by_num, rev, ext
+      35 
+      36 
+      37 +def encaja_txt(v):                                             
+      38 +    e = v.get("encaja")                                        
+      39 +    if not e:                                                  
+      40 +        return ""                                              
+      41 +    return (f"{v['motivo']} || PARTE QUE ENCAJA: {e['parte']} —
+         + sin IVA {e['sin_iva']} / con IVA {e['con_iva']} "             
+      42 +            f"(fuente: {e['fuente']}). {e['nota']}")           
+      43 +                                                               
+      44 +                                                               
+      45  def ficha_md(r, d, decision, motivo):
+      46      pr = d["precio"]
+      47      L = [f"# {r['expediente']} — {r['title']}", ""]
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Lanzo ahora la revisión con un subagente nuevo, que no ha visto cómo hice las
+  fichas. Mientras trabaja, preparo el generador del HTML.
+
+● Agent(Independent audit of tender fichas)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+
+● Mientras audita, escribo el generador de salida/resultado.html: un único
+  archivo sin dependencias que se abre directamente.
+
+● Write(scripts\generar_html.py)
+  ⎿  Wrote 184 lines to scripts\generar_html.py
+      1 """Genera salida/resultado.html (autocontenido) a partir de entri
+        es.json, revision_manual.json y extraccion/*.json."""
+      2 import html
+      3 import json
+      4 from datetime import datetime
+      5 from pathlib import Path
+      6 
+      7 ROOT = Path(__file__).resolve().parent.parent
+      8 P = ROOT / "data" / "parsed"
+      9 OUT = ROOT / "salida" / "resultado.html"
+     … +175 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● El HTML ya se genera bien: 13 fichas, 3 dudosas, 9 excluidas y 8 republicadas.
+  Lo volveré a generar cuando el auditor termine, para que recoja sus
+  correcciones.
+
+  Ahora estoy esperando a la auditoría independiente: IVA, baremos, fechas de
+  cierre contra el XML, rectificaciones en el feed en vivo y 3 datos al azar por
+  ficha. Todavía está en marcha.
+
+✻ Crunched for 3m 41s · done 21:38
+
+› Message from general-purpose
+  He auditado las 13 licitaciones incluidas y he hecho 91 comprobaciones: 83
+  están bien, 4 las he corregido y en 4 dejo un aviso. No ha habido ninguna
+  rectificación de plazo.
+
+  **Comprobaciones generales**
+  - **IVA:** cuadra en las 13, como mucho con ±0,01 € de redondeo (Vitoria y el
+  desglose de Reus).
+  - **Baremo:** suma 100 en las 13, y los subcriterios suman lo mismo que su
+  criterio padre (Calvià y Santander).
+  - **Fecha de cierre:** coincide con el XML en las 13.
+  - **Rectificaciones de plazo:** no hay ninguna.
+    - En los anuncios solo aparecen DOC_CN y DOC_CD.
+    - Los feeds en vivo están guardados en `data/raw/verificacion/` (7 páginas
+  de perfiles y 1 de agregadas) y no traen ninguna versión más nueva de los 13
+  entry_id. Los ZIP ya llegaban hasta el 29/11 y el 30/11, así que no queda
+  ningún hueco.
+    - Ninguno de los 13 está en `deleted.json` y no hay documentos de
+  corrección. El PDF de "Reajuste Anualidades" de Sevilla es solo un modelo de
+  declaración.
+
+  **Correcciones aplicadas en `data/parsed/extraccion/`**
+  1. `2026_CO_SSUM_0046.json`, `precio.con_iva`: la anualidad 2029 figuraba como
+  "sin verificar"; el PCAP p.6 dice 18.000 €.
+  2. `26_ANT_59252.json`, `precio.con_iva`: decía "solo el 9 % del IVA es no
+  deducible". Es al revés: los 4.031,83 € reservados son el 91 % del IVA (Anexo
+  I, p.1, ap. 08).
+  3. `8004330008-2026-0011604.json`, `baja_temeraria`: con un solo licitador, la
+  ficha decía "más del 80 % de los puntos no económicos". El pliego dice
+  "superior al 80 % de la puntuación total" (PCAP p.43-44), y eso cambia el
+  umbral. He puesto el literal.
+  4. `PcPG_2026_829652.json`, `baja_temeraria`: "con pocas ofertas" pasa a "con
+  5 o menos ofertas admitidas Br = Bm" (PCAP p.8, ap. 19.1).
+
+  **Avisos (no corregidos)**
+  - **Burgos:** el texto del pliego dice 30.942 € y la tabla 30.492 €. Es una
+  errata del pliego y la ficha ya la recoge.
+  - **2611MS04:** la hora del XML es 13:00:59 y la ficha pone 13:00. Lo he
+  dejado porque 13:00 es la lectura prudente.
+  - **Reus:** el desglose del pliego tiene una diferencia de 0,01 € por
+  redondeo.
+  - **Antequera:** el PCAP habla de suscripciones por "tres años" y el PPT por
+  "tres meses".
+
+  He regenerado las 13 fichas y el Excel con `generar_salida.py`. El informe
+  detallado, con una tabla por licitación, los 3 datos aleatorios de cada una y
+  la lista de correcciones, está en
+  `C:\Users\rafag\Desktop\impulsax\salida\verificacion.md`. Las fórmulas que
+  comprobé como imagen están en `C:\Users\rafag\Desktop\impulsax\pliegos\_img\`.
+
+● Antes de dar la auditoría por buena, compruebo yo dos de sus hallazgos: el de
+  Antequera ("tres meses" en el PPT) y la corrección de Tarragona.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Agent "Independent audit of tender fichas" finished · 10m 54s
+
+● Ambos hallazgos están confirmados: Antequera (p.3) dice "tres suscripciones
+  por tres meses" y Tarragona (p.44) dice "superior al 80 % de la puntuación
+  total". Voy a marcar lo de Antequera en su ficha y regenerar todo. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● En la lista principal quedan 13 licitaciones. Aparte hay 3 dudosas, 9
+  excluidas en la revisión manual y 8 excluidas por ser republicaciones.
+
+  Lo que me pediste:
+  - Parlamento Vasco: pasado a excluidas por temática y quitada su ficha.
+  - Dudosas, con la parte que encajaría y su importe:
+    - Coria del Río: encaja el Lote 5, Plataforma Municipal de Gestión Urbana
+      (software, CPV 48/72), con 96.038,57 € sin IVA y 116.206,67 € con IVA. Ese
+      lote ya pasa por sí solo de 70.000 €. El único lote por debajo (el 3, de
+      68.471 €) es de redes y equipos, no software.
+    - Menorca: encaja el Lote 4, licencia AutoCAD LT, con 1.500 € sin IVA y
+      1.815 € con IVA. Los otros 6 lotes son hardware.
+    - Mobility Lab: encaja la parte de desarrollo y mantenimiento de la web (PPT
+      ap. 3.7). Los pliegos no le dan un importe propio; el contrato entero son
+      42.000 € sin IVA.
+  - Galicia: ficha completa con tus PDFs. Es la suscripción de Invox Medical
+    (dictado por voz con IA) para el Instituto de Medicina Legal: 24.000 € sin
+    IVA, 29.040 € con IVA, 3 años sin prórroga. Precio como único criterio, con
+    una fórmula exponencial que verifiqué en imagen. Cierra el 11/12/2026 a las
+    14:00 en SILEX. No me pasaste la corrección de errores de la resolución de
+    aprobación, así que no la he revisado.
+  - Burgos: he mirado la página 8 como imagen y pone literalmente Pi = Pmax 
+    (Ofx/Ofi). No es un fallo al sacar el texto: está así en el pliego. Lo dejo
+    literal y con un aviso, porque así escrita da más puntos a quien menos baja.
+
+  Revisión del subagente (detalle en salida/verificacion.md): ha hecho 91
+  comprobaciones; 83 están bien, ha corregido 4 y deja 4 avisos.
+  - El IVA cuadra en las 13, como mucho con ±0,01 € de redondeo.
+  - Los baremos suman 100 en las 13.
+  - Las fechas de cierre coinciden con el XML.
+  - No hay ninguna rectificación de plazo. Ha mirado también el feed en vivo y
+    ninguno de los 13 tiene una versión más nueva.
+
+  Lo que ha corregido:
+  - Tarragona, baja temeraria: con un solo licitador, el umbral es "más del 80 %
+    de la puntuación total", no de los puntos no económicos.
+  - Galicia, baja temeraria: con 5 o menos ofertas, la baja de referencia es la
+    media simple de las bajas.
+  - Sevilla: el IVA que se reserva es el 91 % no deducible; yo lo había descrito
+    al revés.
+  - Vitoria: la anualidad de 2029, que dejé sin verificar, son 18.000 €.
+
+  He comprobado yo dos de sus hallazgos en el pliego y son correctos. Uno de sus
+  avisos: en Antequera, el PCAP habla de suscripciones por tres años y el PPT
+  por "tres meses". Lo he puesto como aviso en la ficha.
+
+  Archivos:
+  - salida/resultado.html (se abre directamente; arriba los criterios, luego la
+    tabla resumen ordenada por fecha de cierre y una ficha por licitación con
+    los 4 bloques)
+  - salida/verificacion.md
+  - salida/licitaciones_2026-11-24.xlsx
+
+✻ Churned for 14m 0s · done 21:49

@@ -1,0 +1,23 @@
+{
+ "entry": "21009879",
+ "objeto": {"texto": "Arrendamiento de una plataforma de gestión de clubes de lectura virtual para las bibliotecas municipales de Madrid. Incluye salas de lectura, las licencias de libros electrónicos necesarias y el mantenimiento. La plataforma debe aportar software, hardware y comunicaciones para alojar y prestar ebooks, con acceso web por URL con usuario y contraseña, anonimización de participantes, disponibilidad 24x7 y compatibilidad con todos los navegadores. También se exige asistencia técnica con tiempos máximos de respuesta según la gravedad.", "fuente": "PPT p.1 (ap. 1-2.1); PCAP p.41 (referencia al ap. 3 del PPT)"},
+ "precio": {
+  "sin_iva": "28.820,96 € (tanto alzado, presupuesto máximo determinado)", "sin_iva_fuente": "PCAP p.37 (Anexo I, ap. 5)",
+  "con_iva": "34.873,36 € (IVA 21 %: 6.052,40 €). Anualidades con IVA: 2027 17.436,68 €; 2028 17.436,68 €", "con_iva_fuente": "PCAP p.37-38 (Anexo I, ap. 5)",
+  "valor_estimado": "57.641,92 € (incluye la prórroga)", "valor_estimado_fuente": "PCAP p.37 (Anexo I, ap. 4)",
+  "duracion": "24 meses desde la fecha que fije la notificación de adjudicación (inicio previsto el 1/12/2026)", "duracion_fuente": "PCAP p.39 (Anexo I, ap. 8)",
+  "prorrogas": "Hasta 24 meses. Duración máxima con prórroga: 4 años", "prorrogas_fuente": "PCAP p.39 (Anexo I, ap. 8)",
+  "forma_pago": "Factura trimestral por 1/8 del importe adjudicado, electrónica por FACe si supera 5.000 €. Sin abonos a cuenta", "forma_pago_fuente": "PCAP p.38-39 (Anexo I, ap. 7)"
+ },
+ "criterios": [
+  {"criterio": "1. Oferta económica (% de descuento sobre el PBL sin IVA)", "puntos": "35", "calculo": "Y = M × X / K; M = 35, X = descuento de la oferta, K = mayor descuento admitido. 0 puntos sin descuento", "fuente": "PCAP p.40-41 (Anexo I, ap. 14); fórmula en imagen, verificada visualmente"},
+  {"criterio": "2.1 Plazo de respuesta a incidencias", "puntos": "20", "calculo": "Gravedad alta (máx. PPT 3 h): <1 h 12; 1-2 h 10; 2-3 h 8. Media (máx. 24 h): <8 h 6; 8-12 h 4; 12-24 h 3. Baja (máx. 72 h): <24 h 2; 24-72 h 1. Se suman. 0 si no mejora el PPT", "fuente": "PCAP p.41-42"},
+  {"criterio": "2.2 Plazo de disponibilidad de ebooks (máx. PPT 24 h)", "puntos": "15", "calculo": "<8 h 15; 8-12 h 10; 12-16 h 5; 16-20 h 3; 20-24 h 1; 24 h 0", "fuente": "PCAP p.42"},
+  {"criterio": "2.3 Contenidos adicionales de la plataforma", "puntos": "30", "calculo": "7,5 por cada uno: alojamiento audiovisual (mp3/mp4/AVI/MOV); sala de videoconferencia; programación de lecturas, actividades, chat y foros en las salas; foro general permanente", "fuente": "PCAP p.42-43"}
+ ],
+ "formula_precio": {"texto": "Y = 35 × X / K (proporcional al descuento respecto al mayor descuento)", "fuente": "PCAP p.41 (imagen)"},
+ "baja_temeraria": {"texto": "Se mira la 'baja total': la baja en precio más unas bajas equivalentes por los criterios cuantificables (p. ej. incidencia alta <1 h = +0,40 %; media <8 h = +0,10 %; foro permanente = +0,10 %, etc.). Es anormal si: con 1 licitador, baja total > 25 puntos; con 2, supera en 20 puntos a la otra; con 3 o más, excede en 10 puntos o más la media aritmética de las bajas totales. Justificación en 5 días hábiles", "fuente": "PCAP p.43-44 (Anexo I, ap. 15)"},
+ "cierre": {"fecha_hora": "11/12/2026 23:59", "fecha_fuente": "XML PLACSP. No consta en el PCAP una fecha concreta", "lugar": "Electrónica por la Plataforma de Contratación del Sector Público (perfil del Ayuntamiento de Madrid). Si se usa el envío en dos fases (huella/hash), el archivo se remite al Registro del Área de Gobierno de Cultura, Turismo y Deporte", "lugar_fuente": "PCAP p.11 (cl. 18) y p.40 (Anexo I)"},
+ "procedimiento": "Abierto simplificado sumario (art. 159.6 LCSP), sin lotes (PCAP p.39, Anexo I ap. 10)",
+ "observaciones": ["Consultas hasta 8 días antes del fin del plazo (PCAP p.50, ap. 26)", "La anualidad 2026 tiene 0 € a pesar del inicio previsto el 1/12/2026"]
+}

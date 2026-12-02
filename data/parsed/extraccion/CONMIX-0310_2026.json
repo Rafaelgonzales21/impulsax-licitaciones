@@ -1,0 +1,22 @@
+{
+ "entry": "20997668",
+ "objeto": {"texto": "Suministro de dos soluciones basadas en IA para el Ajuntament de Reus. (1) Sistema de digitalización y clasificación automática con IA del archivo en papel de RR. HH., con funcionamiento y soporte en la nube durante 1 año mientras el personal de RR. HH. digitaliza. (2) Asistente virtual web o chatbot conversacional integrado en el espacio laboral de la intranet municipal, que responde consultas sobre normativa, instrucciones y convenio a partir de la documentación cargada. Incluye integración con los sistemas municipales, ciberseguridad, ENS, accesibilidad, formación y plan de retorno del servicio cloud.", "fuente": "PCAP p.4 (quadre, ap. A); PCAP p.14 (guion de oferta técnica)"},
+ "precio": {
+  "sin_iva": "28.181,76 € (duración inicial). Precios máximos por concepto: digitalización 18.798,50 €; chatbot 3.759,70 €; soporte y nube 5.623,56 €", "sin_iva_fuente": "PCAP p.5 (ap. B2); p.13 (ap. H)",
+  "con_iva": "34.099,93 € (27.295,42 € por el suministro en los primeros 6 meses: 22.746,19 € digitalización y 4.549,24 € chatbot; más 6.804,51 € por 1 año de soporte y nube)", "con_iva_fuente": "PCAP p.5 (ap. B3)",
+  "valor_estimado": "33.818,11 € (28.181,76 € + modificaciones del 20 %: 5.636,35 €)", "valor_estimado_fuente": "PCAP p.5 (ap. B2)",
+  "duracion": "1 año y 6 meses desde el día siguiente a la formalización: 6 meses de suministro e implantación (5 la digitalización y 1 el chatbot) y 1 año de soporte y mantenimiento en la nube", "duracion_fuente": "PCAP p.9 (ap. D); p.5 (ap. B3)",
+  "prorrogas": "No consta prórroga (el VEC solo suma la duración inicial y las modificaciones)", "prorrogas_fuente": "PCAP p.5 (ap. B2)",
+  "forma_pago": "La implantación de cada sistema se factura tras el acta de recepción conforme. El soporte y mantenimiento en la nube se factura trimestralmente por servicios prestados. Factura electrónica; pago en los plazos del art. 198 LCSP", "forma_pago_fuente": "PPT p.35 (ap. 18); PCAP p.40 (cl. 27.2)"
+ },
+ "criterios": [
+  {"criterio": "1. Precio del sistema de digitalización y clasificación con IA (máx. 18.798,50 € sin IVA)", "puntos": "67", "calculo": "Pi = Pmax × (IMax − Ov) / (IMax − Om), con dos decimales", "fuente": "PCAP p.13 (ap. H)"},
+  {"criterio": "2. Precio del asistente virtual / chatbot (máx. 3.759,70 € sin IVA)", "puntos": "13", "calculo": "Igual fórmula", "fuente": "PCAP p.13 (ap. H)"},
+  {"criterio": "3. Precio del soporte, mantenimiento y nube (máx. 5.623,56 € sin IVA)", "puntos": "20", "calculo": "Igual fórmula", "fuente": "PCAP p.13 (ap. H)"}
+ ],
+ "formula_precio": {"texto": "Pi = Pmax × (IMax − Ov) / (IMax − Om): lineal sobre la baja; sin baja = 0 puntos. IMax = importe máximo de licitación del concepto, Om = importe más bajo ofertado, Ov = oferta valorada (sin IVA)", "fuente": "PCAP p.13 (ap. H)"},
+ "baja_temeraria": {"texto": "Se mira el precio global (suma de los tres precios). Con 1 licitador: más de 25 puntos porcentuales por debajo del PBL. Con 2: más de 20 puntos por debajo de la otra. Con 3: más de 10 puntos por debajo de la media aritmética, excluyendo para la media las que superen en más de 10 puntos esa media; si quedan menos de 3, se usan las 3 más bajas", "fuente": "PCAP p.15 (ap. I)"},
+ "cierre": {"fecha_hora": "09/12/2026 23:59", "fecha_fuente": "XML PLACSP. El PCAP fija 10 días hábiles desde el día siguiente a la publicación en el perfil (p.18, ap. U)", "lugar": "Electrónica (sobre único) por la Plataforma de Serveis de Contractació Pública de Catalunya, con alta en 'Perfil de licitador' y certificado digital", "lugar_fuente": "PCAP p.23-24 (cl. 8); p.18 (ap. U)"},
+ "procedimiento": "Abierto simplificado abreujat (art. 159.6 LCSP), solo criterios automáticos (PCAP p.13 y p.30)",
+ "observaciones": ["Contrato con IA explícita (clasificación documental y chatbot)", "La oferta técnica es obligatoria y su guion es excluyente aunque no puntúe (PCAP p.14)"]
+}

@@ -1,0 +1,149 @@
+{
+ "_nota": "Decisión manual de temática sobre la salida de filtrar.py. Clave = número final del entry_id. decision: incluir | excluir | dudosa",
+ "20997668": {
+  "exp": "CONMIX-0310/2026",
+  "decision": "incluir",
+  "motivo": "Sistema de digitalización y clasificación (CPV 48/72)"
+ },
+ "21009438": {
+  "exp": "2026/5/S806",
+  "decision": "excluir",
+  "motivo": "'Licencia' de uso de caseta municipal: no es software"
+ },
+ "21009660": {
+  "exp": "1216/2026",
+  "decision": "excluir",
+  "motivo": "'Licencia' de uso de dominio público: no es software"
+ },
+ "20997632": {
+  "exp": "PcPG/2026/829652",
+  "decision": "incluir",
+  "motivo": "Suscripciones de software comercial (CPV 48000000)"
+ },
+ "20997613": {
+  "exp": "2026/CO_SSUM/0046",
+  "decision": "incluir",
+  "motivo": "Soporte y mantenimiento de licencias CA-PLEX (CPV 48218000)"
+ },
+ "21009829": {
+  "exp": "5100078959",
+  "decision": "excluir",
+  "motivo": "Acuerdo marco de equipos informáticos (hardware), presupuesto 0 en el XML"
+ },
+ "21009630": {
+  "exp": "S-04790-2026",
+  "decision": "excluir",
+  "motivo": "PPT: línea de fibra 150 Mbps + firewall para la corresponsalía de Londres. Telecomunicaciones, no software"
+ },
+ "21008927": {
+  "exp": "2026000129/SERV/HAC",
+  "decision": "incluir",
+  "motivo": "Mantenimiento de sistema de control de presencia (CPV 72)"
+ },
+ "21009380": {
+  "exp": "LIC_000014/2026",
+  "decision": "dudosa",
+  "motivo": "PCAP p.2-3: 7 lotes, 6 de hardware; solo el lote 4 (licencia AutoCAD LT, 1.500 € sin IVA) es software",
+  "encaja": {
+   "parte": "Lote 4 — Licencia de software AutoCAD LT",
+   "sin_iva": "1.500,00 €",
+   "con_iva": "1.815,00 €",
+   "fuente": "PCAP p.2-3 (lotes e importes); XML lote 4",
+   "nota": "Los otros 6 lotes son hardware (portátiles, monitor, puntero, mochilas, punto de acceso WiFi). Total del expediente 15.185,56 € sin IVA. Cierre 09/12/2026 23:59 (XML)"
+  }
+ },
+ "20997733": {
+  "exp": "2611MS04",
+  "decision": "incluir",
+  "motivo": "Renovación de suscripciones Red Hat (CPV 48700000)"
+ },
+ "20997673": {
+  "exp": "PR-2027-50",
+  "decision": "excluir",
+  "motivo": "PPT: revisión y supervisión manual de la anonimización de resoluciones SAIP para el portal de transparencia. No es TIC"
+ },
+ "20997641": {
+  "exp": "8004330008-2026-0011604",
+  "decision": "incluir",
+  "motivo": "Plataforma GLPI en SaaS (CPV 48331000)"
+ },
+ "21009401": {
+  "exp": "2026-065",
+  "decision": "incluir",
+  "motivo": "Aplicación de gestión de RR. HH. en SaaS (CPV 48)"
+ },
+ "21009444": {
+  "exp": "34/2026",
+  "decision": "excluir",
+  "motivo": "Material informático, electrónico y electrodomésticos (hardware)"
+ },
+ "20997736": {
+  "exp": "006_26001719",
+  "decision": "incluir",
+  "motivo": "Oficina técnica web (CPV 72220000)"
+ },
+ "21009820": {
+  "exp": "2026/EA15/00002788",
+  "decision": "excluir",
+  "motivo": "Logística y distribución de material informático"
+ },
+ "21009809": {
+  "exp": "310/26",
+  "decision": "incluir",
+  "motivo": "Licencias DocuWare + bolsa de horas técnicas (CPV 48218000)"
+ },
+ "20997611": {
+  "exp": "962/2026",
+  "decision": "excluir",
+  "motivo": "Excluida por temática (decisión del usuario 30/11): mantenimiento on-site de hardware (servidores Huawei, librerías de cintas IBM, centralita Mitel, HPE SimpliVity). PPT p.2-3"
+ },
+ "21009773": {
+  "exp": "1126.1026R",
+  "decision": "excluir",
+  "motivo": "Sistema de megafonía (hardware de audio) pese al CPV 48952000"
+ },
+ "21009788": {
+  "exp": "26/ANT/59252",
+  "decision": "incluir",
+  "motivo": "Licencia ChemDraw (CPV 48000000)"
+ },
+ "21009461": {
+  "exp": "2026CONTRA000112",
+  "decision": "incluir",
+  "motivo": "Licencias Autodesk AEC (CPV 48321000)"
+ },
+ "20997661": {
+  "exp": "914787/26",
+  "decision": "incluir",
+  "motivo": "Suscripción de licencias de software (CPV 48000000)"
+ },
+ "21009879": {
+  "exp": "300/2026/00590",
+  "decision": "incluir",
+  "motivo": "Plataforma de clubs de lectura virtuales (software)"
+ },
+ "21009612": {
+  "exp": "P4103400J-2026/000463-PCA",
+  "decision": "dudosa",
+  "motivo": "Total 675.000 € > 70k con 5 lotes, alguno < 70k",
+  "encaja": {
+   "parte": "Lote 5 (E) — Plataforma Municipal de Gestión Urbana (CPV 48000000 / 72263000: desarrollo e implantación de software de plataforma)",
+   "sin_iva": "96.038,57 €",
+   "con_iva": "116.206,67 €",
+   "fuente": "PPT p.36 (ap. 5.5); XML lote 5",
+   "nota": "El lote que encaja SUPERA por sí solo los 70.000 €. El único lote por debajo (Lote 3, Redes, Comunicaciones e Información ciudadana, 68.471,13 €) es hardware o red (CPV 32/35), no software. Cierre 28/12/2026 23:59 (XML)"
+  }
+ },
+ "20997692": {
+  "exp": "2026-02",
+  "decision": "dudosa",
+  "motivo": "PPT: servicio integral de comunicación; incluye mantenimiento y evolución de la web corporativa (ap. 3.7), pero no es el objeto principal",
+  "encaja": {
+   "parte": "Apartado 3.7 del PPT — Desarrollo, gestión y evolución del entorno web y digital (mantenimiento del CMS, nuevas páginas y funcionalidades, UX)",
+   "sin_iva": "No consta (sin desglose por partes; total del contrato 42.000,00 € sin IVA según el XML)",
+   "con_iva": "No consta",
+   "fuente": "PPT p.5-7 (ap. 3.7); XML PLACSP",
+   "nota": "El objeto principal es comunicación, prensa, redes sociales y diseño; la web es una parte. Cierre 09/12/2026 23:59 (XML)"
+  }
+ }
+}

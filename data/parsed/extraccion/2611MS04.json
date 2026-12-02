@@ -1,0 +1,20 @@
+{
+ "entry": "20997733",
+ "objeto": {"texto": "Renovación por un año más de las suscripciones de licencias Red Hat de la CCMA: 17 suscripciones de Red Hat Enterprise Linux Server Standard (nodos físicos o virtuales) repartidas en 7 contratos Red Hat, y 1 de Red Hat JBoss Enterprise Application Platform de 16 núcleos. Todas tienen mantenimiento hasta el 14/01/2027.", "fuente": "PPT p.1 (ap. 1-2); PCAP p.18 (quadre, ap. A)"},
+ "precio": {
+  "sin_iva": "22.000,00 € (costes directos 17.600 € + indirectos, etc.)", "sin_iva_fuente": "PCAP p.18 (quadre, ap. B2)",
+  "con_iva": "26.620,00 €", "con_iva_fuente": "PCAP p.18 (quadre, ap. B2)",
+  "valor_estimado": "22.000,00 €", "valor_estimado_fuente": "PCAP p.18 (quadre, ap. B1)",
+  "duracion": "1 año", "duracion_fuente": "PCAP p.19 (quadre, ap. C)",
+  "prorrogas": "No", "prorrogas_fuente": "PCAP p.19 (quadre, ap. C)",
+  "forma_pago": "Transferencia el día 30 del mes siguiente a la fecha de la factura. La factura debe tener como máximo fecha del día 30 del mes en que se ejecuten las prestaciones (con plazo de recepción en la CCMA)", "forma_pago_fuente": "PCAP p.8 (cl. 16.1)"
+ },
+ "criterios": [
+  {"criterio": "Proposición económica (precio máximo 22.000 € sin IVA)", "puntos": "100", "calculo": "P = N × (Om / Ov); N = 100, Om = oferta más económica, Ov = oferta valorada. Oferta en blanco = precio máximo; 0 € = 1 €; por encima del máximo, excluida", "fuente": "PCAP p.20-21 (quadre, ap. H)"}
+ ],
+ "formula_precio": {"texto": "P = 100 × Om / Ov (proporcional inversa)", "fuente": "PCAP p.20 (quadre, ap. H)"},
+ "baja_temeraria": {"texto": "Anormal si el precio es un 20 % inferior a la media de las ofertas presentadas (art. 149 LCSP)", "fuente": "PCAP p.21 (quadre, ap. H)"},
+ "cierre": {"fecha_hora": "09/12/2026 13:00", "fecha_fuente": "XML PLACSP (hora exacta 13:00:59). En el PCAP no consta la fecha; las consultas se admiten hasta el 4/12/2026 (p.5, cl. 9.4)", "lugar": "Electrónica con la herramienta Sobre Digital de la Plataforma de Serveis de Contractació Pública (perfil CCMA SA), en un único fichero", "lugar_fuente": "PCAP p.5-6 (cl. 9-10); p.19 (ap. F)"},
+ "procedimiento": "Abierto 'més simplificat' (súper simplificado), ordinario (PCAP p.19, ap. D)",
+ "observaciones": ["No se exige solvencia (ap. E1: no aplica)", "La hora del XML es 13:00:59; seguramente se quería indicar 13:00"]
+}

@@ -1,0 +1,26 @@
+{
+ "entry": "20997736",
+ "objeto": {"texto": "Servicio de oficina técnica especializada para planificar, coordinar y hacer seguimiento de los proyectos web, aplicaciones y otros servicios digitales para la ciudadanía del Institut de Cultura de Barcelona (ICUB). También da apoyo técnico en el análisis, definición y validación de soluciones tecnológicas. Incluye la coordinación global de los proyectos web, mecanismos de seguimiento y control, y coordinación con los equipos internos y los servicios municipales. Se retribuye por precios unitarios por hora (ingeniero sénior/coordinador y junior).", "fuente": "PCAP p.1 (carátula) y p.3 (cl. 1.1.1); p.4 (cl. 2.1.2)"},
+ "precio": {
+  "sin_iva": "57.953,80 € (por precios unitarios máximos: sénior/coordinador 66,44 €/h; junior 27,18 €/h)", "sin_iva_fuente": "PCAP p.4 (cl. 2.1.1-2.1.2)",
+  "con_iva": "70.124,10 € (IVA 12.170,30 €)", "con_iva_fuente": "PCAP p.4 (cl. 2.1.1)",
+  "valor_estimado": "278.178,24 € (1 año inicial 57.953,80 € + 3 años de prórroga 173.861,40 € + modificaciones del 20 % 46.363,04 €)", "valor_estimado_fuente": "PCAP p.6 (cl. 2.2)",
+  "duracion": "1 año desde el 01/01/2027 o desde la fecha del acta de inicio si es posterior", "duracion_fuente": "PCAP p.7 (cl. 3.1)",
+  "prorrogas": "Hasta 3 años adicionales (obligatoria para la empresa si se avisa con 2 meses de antelación). Prórroga excepcional de hasta 9 meses por continuidad (art. 29.4)", "prorrogas_fuente": "PCAP p.7 (cl. 3.1-3.3)",
+  "forma_pago": "Factura electrónica mensual por las prestaciones ejecutadas en el mes, conformada en 10 días naturales como máximo", "forma_pago_fuente": "PCAP p.28 (cl. 17.4)"
+ },
+ "criterios": [
+  {"criterio": "B1. Propuesta metodológica y organización del servicio (juicio de valor)", "puntos": "15", "calculo": "Metodología 6 + organización 5 + adaptación al contexto ICUB 4. Escala: Excelente 100 %, Muy buena 80 %, Buena 60 %, Aceptable 40 %, Insuficiente 0 %", "fuente": "PCAP p.18-19 (cl. 10.3.1)"},
+  {"criterio": "B2. Coordinación y gobernanza del servicio (juicio de valor)", "puntos": "15", "calculo": "Gobernanza 5 + coordinación entre agentes 5 + dependencias entre proyectos 5. Misma escala", "fuente": "PCAP p.19 (cl. 10.3.2)"},
+  {"criterio": "B3. Propuesta técnica en definición de soluciones digitales (juicio de valor)", "puntos": "15", "calculo": "Análisis de necesidades 5 + criterios técnicos 6 + integración en el ecosistema 4. Misma escala", "fuente": "PCAP p.19-20 (cl. 10.3.3)"},
+  {"criterio": "C1. Oferta económica (precios unitarios)", "puntos": "25", "calculo": "Sénior/coordinador 15 y junior 10. Para cada precio: ((Pmáx − Pofertado) / (Pmáx − mejor precio)) × puntos máx. El mejor precio admisible (no anormal) se lleva el máximo", "fuente": "PCAP p.21 (cl. 10.4.1); fórmula en imagen, verificada visualmente"},
+  {"criterio": "C2. Mejoras en el seguimiento de proyectos", "puntos": "10", "calculo": "Sistema avanzado de KPI o cuadros de mando 5; monitorización automatizada o dashboards integrados 5", "fuente": "PCAP p.21 (cl. 10.4.2)"},
+  {"criterio": "C3. Periodicidad y detalle del reporting", "puntos": "10", "calculo": "Informe quincenal adicional 3, o semanal adicional 5; informes ejecutivos con riesgos, desviaciones y medidas correctoras 5", "fuente": "PCAP p.22 (cl. 10.4.3)"},
+  {"criterio": "C4. Gestión de riesgos e incidencias", "puntos": "10", "calculo": "Clasificación y priorización estructurada 3; procedimientos documentados de respuesta y escalado 3; registro y trazabilidad integrados en herramientas corporativas 4", "fuente": "PCAP p.22 (cl. 10.4.4)"}
+ ],
+ "formula_precio": {"texto": "Para cada precio unitario: Puntos = ((Pmáx − Pofertado) / (Pmáx − mejor precio)) × puntos máx (lineal sobre la baja; fórmula de la Instrucción municipal del Ayuntamiento de Barcelona)", "fuente": "PCAP p.21 (imagen)"},
+ "baja_temeraria": {"texto": "Presuntamente anormal si queda un 10 % por debajo de la media aritmética de las ofertas o, con un único licitador, si baja más de un 20 % respecto al presupuesto neto. Se rechaza si incumple obligaciones de subcontratación, ambientales, sociales o laborales (art. 149.4 LCSP)", "fuente": "PCAP p.23 (cl. 10.6-10.7)"},
+ "cierre": {"fecha_hora": "28/12/2026 12:00", "fecha_fuente": "XML PLACSP. El PCAP fija las 12:00 del último día; la fecha está en el anuncio y, si hay discrepancia, prevalece el DOUE (p.7 cl. 6 y p.14 cl. 9.7)", "lugar": "Solo por el Portal de contractació electrònica del Ajuntament de Barcelona (https://seuelectronica.ajuntament.barcelona.cat/licitacioelectronica)", "lugar_fuente": "PCAP p.14 (cl. 9.8)"},
+ "procedimiento": "Abierto (art. 156 LCSP), ordinario, con anuncio en el DOUE (PCAP p.7)",
+ "observaciones": ["El valor estimado (278.178 €) supera mucho los 70.000 € por las prórrogas; el presupuesto base sin IVA sí está por debajo", "Juicio de valor 45 % frente a 55 % automático"]
+}

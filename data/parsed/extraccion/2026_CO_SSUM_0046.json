@@ -1,0 +1,22 @@
+{
+ "entry": "20997613",
+ "objeto": {"texto": "Renovación del soporte y mantenimiento de 10 licencias perpetuas CA Plex 7, propiedad del Ayuntamiento de Vitoria-Gasteiz (soporte actual vigente hasta 12/2026), hasta el 31/12/2029. El Ayuntamiento tiene aplicaciones desarrolladas en CA Plex 7.2.x que necesitan seguir manteniéndose.", "fuente": "PPT p.2 (ap. 1-2)"},
+ "precio": {
+  "sin_iva": "44.628,09 €", "sin_iva_fuente": "PCAP p.6 (carátula, punto 1)",
+  "con_iva": "54.000,00 € (IVA 9.371,91 €). Anualidades con IVA: 2027 18.000 €; 2028 18.000 €; 2029 18.000 € (total 54.000 €)", "con_iva_fuente": "PCAP p.6",
+  "valor_estimado": "44.628,09 € (prórrogas 0 €; modificaciones 0 €). El total aparece escrito como 44.628,08 €", "valor_estimado_fuente": "PCAP p.6",
+  "duracion": "36 meses, del 01/01/2027 al 31/12/2029", "duracion_fuente": "PCAP p.6",
+  "prorrogas": "No", "prorrogas_fuente": "PCAP p.6",
+  "forma_pago": "Pago anual, sin abonos a cuenta", "forma_pago_fuente": "PCAP p.8 (carátula, régimen de abono del precio)"
+ },
+ "criterios": [
+  {"criterio": "Oferta económica", "puntos": "75", "calculo": "Puntuación = 75 × (Baja oferta / Baja máxima). Si la baja máxima de las ofertas admitidas es menor del 10 %, se toma 10 %", "fuente": "PCAP p.11 (carátula, punto 3)"},
+  {"criterio": "Mejora 2.1: experiencia por encima de 5 años", "puntos": "10", "calculo": "2 puntos por año completo de experiencia que supere los 5 años", "fuente": "PCAP p.11"},
+  {"criterio": "Mejora 2.2: consultas fuera del soporte oficial", "puntos": "15", "calculo": "0,5 puntos por cada consulta adicional ofrecida durante la ejecución (máx. 30 consultas)", "fuente": "PCAP p.11"}
+ ],
+ "formula_precio": {"texto": "P = 75 × (Baja oferta / Baja máxima), con una baja máxima mínima del 10 %", "fuente": "PCAP p.11"},
+ "baja_temeraria": {"texto": "Criterios del art. 85 RGLCAP. Si hay empresas del mismo grupo se toma solo la más baja. Se rechazan las que incumplan las obligaciones de subcontratación, medioambientales, sociales o laborales (art. 149.4 LCSP). Justificación en 5 días hábiles como máximo", "fuente": "PCAP p.13 (carátula, punto 5) y p.28"},
+ "cierre": {"fecha_hora": "16/12/2026 14:00", "fecha_fuente": "XML PLACSP. El PCAP remite a la fecha y hora del anuncio", "lugar": "Solo electrónica por la Plataforma de contratación de Euskadi (https://www.contratacion.euskadi.eus)", "lugar_fuente": "PCAP p.19 (cl. 9.1)"},
+ "procedimiento": "Abierto supersimplificado (PCAP p.11)",
+ "observaciones": ["Pliego bilingüe (euskera/castellano), con mucho texto de firma por página"]
+}

@@ -1,0 +1,47 @@
+{
+ "entry": "21009461",
+ "objeto": {
+  "texto": "Contrato mixto de suministro y servicios: suscripción por tres años de 3 licencias de Autodesk Architecture, Engineering and Construction Collection para el Departamento de Urbanismo (implantación de la metodología BIM), más el servicio de instalación y soporte técnico durante ese periodo. El soporte incluye resolución de incidencias por teléfono, chat, correo o escritorio remoto y acceso a la base de conocimiento del proveedor.",
+  "fuente": "PCAP p.1 (cl. 1.1) y p.4 (cl. 4)"
+ },
+ "precio": {
+  "sin_iva": "33.600,00 € (30.000 € licencias + 3.600 € instalación y soporte)",
+  "sin_iva_fuente": "PCAP p.4 (cl. 4)",
+  "con_iva": "40.656,00 € (IVA 21 %: 7.056,00 €)",
+  "con_iva_fuente": "PCAP p.4 (cl. 4)",
+  "valor_estimado": "33.600,00 €",
+  "valor_estimado_fuente": "PCAP p.5 (cl. 4)",
+  "duracion": "36 meses desde la formalización (el PCAP indica inicio de vigencia el 1/02/2027; tramitación anticipada)",
+  "duracion_fuente": "PCAP p.5 (cl. 7) y p.3 (cl. 2)",
+  "prorrogas": "Sin posibilidad de prórroga",
+  "prorrogas_fuente": "PCAP p.5 (cl. 7)",
+  "forma_pago": "Suministros: pago previa factura conformada y acta de recepción cuando proceda. Soporte y mantenimiento anual: se abona al término de cada periodo. Factura electrónica (FACe), DIR3: OC LA0002816 / OG LA0002220 / UT LA0002220",
+  "forma_pago_fuente": "PCAP p.20-21 (cl. 21.1)"
+ },
+ "criterios": [
+  {
+   "criterio": "Precio (menor oferta económica sobre el presupuesto base)",
+   "puntos": "100",
+   "calculo": "Pt = (Ofx / Oft) × Pmax; Ofx = oferta más baja, Oft = oferta valorada, Pmax = 100. Dos decimales",
+   "fuente": "PCAP p.10-11 (cl. 10)"
+  }
+ ],
+ "formula_precio": {
+  "texto": "Pt = (Ofx / Oft) × 100 (proporcional inversa a la oferta más baja)",
+  "fuente": "PCAP p.11 (cl. 10)"
+ },
+ "baja_temeraria": {
+  "texto": "Solo respecto al precio, con los parámetros del art. 85 del RGLCAP. Plazo de justificación: 5 días hábiles (art. 149.4 LCSP), con informe técnico posterior.",
+  "fuente": "PCAP p.12 (cl. 12)"
+ },
+ "cierre": {
+  "fecha_hora": "09/12/2026 23:59",
+  "fecha_fuente": "XML PLACSP (TenderSubmissionDeadlinePeriod); el PCAP fija 15 días naturales desde el día siguiente a la publicación en el perfil (24/11 → 09/12), lo que cuadra",
+  "lugar": "Solo electrónica, mediante la Herramienta de Preparación y Presentación de Ofertas de la Plataforma de Contratación del Sector Público",
+  "lugar_fuente": "PCAP p.8 (cl. 9.2)"
+ },
+ "procedimiento": "Abierto simplificado, tramitación anticipada (PCAP p.3)",
+ "observaciones": [
+  "ERRATA entre documentos: el PCAP (p.1 y p.4) habla de suscripciones por tres años y el PPT (p.3) de 'tres suscripciones por tres meses'. La duración del contrato es de 36 meses (PCAP p.5, cl. 7)"
+ ]
+}

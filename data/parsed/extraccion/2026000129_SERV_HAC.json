@@ -1,0 +1,48 @@
+{
+ "entry": "21008927",
+ "objeto": {
+  "texto": "Servicio de mantenimiento, soporte técnico y actualización de dos sistemas del Ayuntamiento de Burgos, en 2 lotes. Lote 1: firma electrónica biométrica VIDsigner (Validated ID), CPV 72500000/72200000. Lote 2: aplicación de control de presencia Evalos 8 (Primion-Digitek) y sus tabletas de fichaje, CPV 72267000. El alcance detallado está en el PPT.",
+  "fuente": "PCAP p.3 (ap. 1, lotes)"
+ },
+ "precio": {
+  "sin_iva": "25.200,00 € por 3 años (8.400 €/año). Lote 1: 3.975 €/año (11.925 € en 3 años). Lote 2: 4.425 €/año (13.275 € en 3 años)",
+  "sin_iva_fuente": "PCAP p.4 (ap. 3.A)",
+  "con_iva": "30.492,00 € (IVA 5.292 €). Lote 1: 14.429,25 €; Lote 2: 16.062,75 €. El texto dice '30.942,00' pero la tabla dice 30.492,00 (errata del pliego)",
+  "con_iva_fuente": "PCAP p.4 (ap. 3.A)",
+  "valor_estimado": "42.000,00 € (25.200 € + prórrogas 16.800 €)",
+  "valor_estimado_fuente": "PCAP p.4 (ap. 3.B)",
+  "duracion": "3 años en ambos lotes, desde la fecha que fije la adjudicación",
+  "duracion_fuente": "PCAP p.5 (ap. 5)",
+  "prorrogas": "Prórroga anual hasta un máximo de 2 años (art. 29.2 LCSP), en ambos lotes",
+  "prorrogas_fuente": "PCAP p.5 (ap. 5)",
+  "forma_pago": "Abonos mensuales según las prestaciones realizadas, con factura conformada. DIR3: OC GE0003029 / OG GE0003030 / UT GE0003042",
+  "forma_pago_fuente": "PCAP p.15 (ap. 20)"
+ },
+ "criterios": [
+  {
+   "criterio": "Proposición económica (precio por anualidad), en cada lote",
+   "puntos": "100",
+   "calculo": "Pi = Pmax × (Ofx / Ofi), literal del pliego (ver aviso en la fórmula); Pmax = 100; Ofx = mayor % de baja no temeraria; Ofi = % de baja de la oferta",
+   "fuente": "PCAP p.8 (ap. 11)"
+  }
+ ],
+ "formula_precio": {
+  "texto": "LITERAL DEL PLIEGO: Pi = Pmax (Ofx/Ofi); Pmax = 100, Ofx = mayor % de baja que no incurra en temeridad, Ofi = % de baja de la oferta valorada. ⚠️ Tal como está escrita, cuanto MENOR es la baja, MÁS puntos (con baja 0 sería infinito). Parece que Ofx/Ofi están invertidas (lo lógico sería Ofi/Ofx). Conviene pedir una aclaración al órgano de contratación",
+  "fuente": "PCAP p.8 (ap. 11); revisado como imagen (pliegos/_img/burgos_p8.png): el texto del PDF coincide, no es un error de extracción"
+ },
+ "baja_temeraria": {
+  "texto": "Criterios objetivos del art. 85 RGLCAP (RD 1098/2001); procedimiento del art. 149.4 LCSP",
+  "fuente": "PCAP p.9 (ap. 11)"
+ },
+ "cierre": {
+  "fecha_hora": "10/12/2026 23:59",
+  "fecha_fuente": "XML PLACSP. El PCAP fija las 23:59 del 10.º día hábil desde el siguiente a la publicación en la PLACSP (p.9, ap. 12)",
+  "lugar": "Solo electrónica por la PLACSP con la Herramienta de Preparación y Presentación de Ofertas. Hay que estar inscrito en ROLECE o haber pedido la inscripción",
+  "lugar_fuente": "PCAP p.7 (ap. 9) y p.9 (ap. 12)"
+ },
+ "procedimiento": "Abierto simplificado abreviado (art. 159.6 LCSP), no SARA (PCAP p.6, ap. 8)",
+ "observaciones": [
+  "FÓRMULA DE PRECIO aparentemente invertida, verificada como imagen en PCAP p.8: el pliego dice literalmente Pi = Pmax (Ofx/Ofi)",
+  "Errata de importe en el texto: 30.942,00 frente a 30.492,00 en la tabla"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "entry": "20997661",
+ "objeto": {"texto": "Suministro de suscripciones de software BIM para el AMB (metodología BIM en actuaciones de arquitectura): BIMcollab Zoom Pro (2 licencias flotantes o concurrentes) y BIMcollab Nexus Premium Plan (50 usuarios), durante 36 meses. Es la renovación de las suscripciones actuales (detección de colisiones, gestión de incidencias en BCF y colaboración en Nexus). El adjudicatario debe ser distribuidor autorizado por KUBUS B.V.", "fuente": "PPT p.1-2; PCAP p.5 (cl. 4.6)"},
+ "precio": {
+  "sin_iva": "32.793,00 €", "sin_iva_fuente": "PCAP p.5 (cl. 5.1)",
+  "con_iva": "39.679,53 € (IVA 6.886,53 €). Anualidades con IVA: 13.226,51 € en 2027, 2028 y 2029", "con_iva_fuente": "PCAP p.6 (cl. 5.4 y 7)",
+  "valor_estimado": "32.793,00 €", "valor_estimado_fuente": "PCAP p.6 (cl. 5.3)",
+  "duracion": "3 años (36 meses)", "duracion_fuente": "PCAP p.7 (cl. 8); PPT p.2",
+  "prorrogas": "No se prevé ninguna prórroga", "prorrogas_fuente": "PCAP p.7 (cl. 8)",
+  "forma_pago": "Una factura por cada una de las 3 anualidades, autorizada por el responsable del contrato una vez verificado el suministro de las licencias. Adjudicación condicionada a la aprobación definitiva del presupuesto de 2027", "forma_pago_fuente": "PCAP p.17 (cl. 23.1); p.7 (cl. 7)"
+ },
+ "criterios": [
+  {"criterio": "Importe total (IVA excluido) de las suscripciones", "puntos": "100", "calculo": "Pot = (Pr − Of) / (Pr − Oe) × 100; Pr = precio de referencia, Oe = oferta más económica, Of = oferta valorada. Al tipo: 0 puntos; por encima del presupuesto: excluida", "fuente": "PCAP p.7-8 (cl. 10); fórmula en imagen, verificada visualmente"}
+ ],
+ "formula_precio": {"texto": "Pot = 100 × (Pr − Of) / (Pr − Oe): lineal sobre la baja", "fuente": "PCAP p.8 (imagen)"},
+ "baja_temeraria": {"texto": "Parámetros del art. 85 RGLCAP (art. 149 LCSP)", "fuente": "PCAP p.8 (cl. 10)"},
+ "cierre": {"fecha_hora": "09/12/2026 14:00", "fecha_fuente": "XML PLACSP. En el PCAP no consta una fecha concreta", "lugar": "Electrónica por la herramienta Sobre Digital de la Plataforma de Serveis de Contractació Pública de Catalunya (perfil del AMB). Hay que estar inscrito en RELIC o ROLECE", "lugar_fuente": "PCAP p.9 (cl. 11.6); p.5 (cl. 4)"},
+ "procedimiento": "Abierto simplificado abreujat (art. 159.6 LCSP) (PCAP p.7, cl. 9)",
+ "observaciones": ["El PPT dice que el mantenimiento actual era válido 'hasta octubre de 2024' (probable errata o texto heredado)"]
+}

@@ -1,0 +1,26 @@
+{
+ "entry": "21009401",
+ "objeto": {"texto": "Contrato mixto de suministro en SaaS de A3INNUVA Laboral-Nóminas (hasta 800 trabajadores) con módulo de formación y módulo WebServices, para 8 usuarios concurrentes. Incluye análisis funcional, configuración, puesta en marcha y migración completa de datos desde A3EQUIPO. Además, mantenimiento anual con actualizaciones (incluidos cambios legales), atención al usuario, soporte de incidencias (L-V 9:00-16:00 como mínimo) y formación. Se exige ser Partner Gold de Wolters Kluwer, con ISO 9001, 14001 y 27001 y ENS nivel medio.", "fuente": "PPT p.1-2 (ap. 1, 3.1-3.3); PCAP p.1 (cuadro de características)"},
+ "precio": {
+  "sin_iva": "60.450,00 € (precios máximos unitarios según el modelo de oferta)", "sin_iva_fuente": "PCAP p.2 (cuadro, ap. A)",
+  "con_iva": "73.144,50 € (IVA 12.694,50 €)", "con_iva_fuente": "PCAP p.2 (cuadro, ap. A)",
+  "valor_estimado": "60.450,00 € (contrato inicial de 3 años). Anualidades: 2027 22.150 €; 2028 19.150 €; 2029 19.150 € (sin IVA)", "valor_estimado_fuente": "PCAP p.3 (ap. A.5 y B.1)",
+  "duracion": "3 años desde la formalización", "duracion_fuente": "PCAP p.3 (ap. D)",
+  "prorrogas": "No se admite prórroga", "prorrogas_fuente": "PCAP p.4 (ap. D)",
+  "forma_pago": "Factura mensual al registro de Calvià 2000 (facturas@calvia2000.es) en los 30 días siguientes a la entrega. Calvià 2000 aprueba los documentos de conformidad en 30 días y paga en los 30 días siguientes a esa aprobación", "forma_pago_fuente": "PCAP p.8 (ap. O)"
+ },
+ "criterios": [
+  {"criterio": "Valoración económica (precio)", "puntos": "80", "calculo": "(OfM / OfP) × PUN; OfM = oferta menor válida, OfP = oferta del licitador, PUN = 80", "fuente": "PCAP p.12 (cuadro de criterios, B.1)"},
+  {"criterio": "Juicio de valor: demostración práctica grabada sobre A3INNUVA con datos ficticios", "puntos": "20", "calculo": "Suma de los subcriterios 2.1-2.5, cada uno valorado con una escala por niveles (p. ej. Excelente = 100 % de los puntos)", "fuente": "PCAP p.12-14 (B.2)"},
+  {"criterio": "  2.1 Conocimiento funcional de la aplicación", "puntos": "4", "calculo": "Juicio de valor, escala por niveles", "fuente": "PCAP p.12"},
+  {"criterio": "  2.2 Diagnóstico y resolución de incidencias", "puntos": "5", "calculo": "Juicio de valor, escala por niveles", "fuente": "PCAP p.13"},
+  {"criterio": "  2.3 Conocimiento de la normativa laboral, fiscal y de Seguridad Social aplicada a nóminas", "puntos": "3", "calculo": "Juicio de valor, escala por niveles", "fuente": "PCAP p.13"},
+  {"criterio": "  2.4 Organización del soporte, priorización y escalado de incidencias", "puntos": "5", "calculo": "Juicio de valor, escala por niveles", "fuente": "PCAP p.13"},
+  {"criterio": "  2.5 Comunicación y atención al usuario", "puntos": "3", "calculo": "Juicio de valor, escala por niveles", "fuente": "PCAP p.14"}
+ ],
+ "formula_precio": {"texto": "P = (OfM / OfP) × 80 (proporcional inversa a la oferta más baja válida)", "fuente": "PCAP p.12"},
+ "baja_temeraria": {"texto": "'Los indicados reglamentariamente' (no se fijan parámetros propios; remite al art. 85 RGLCAP / art. 149 LCSP)", "fuente": "PCAP p.7 (ap. K)"},
+ "cierre": {"fecha_hora": "09/12/2026 23:59", "fecha_fuente": "XML PLACSP; el PCAP fija 15 días naturales desde el día siguiente a la publicación en el perfil (p.6), lo que cuadra con el 09/12", "lugar": "Licitación electrónica a través de la Plataforma de Contratación del Sector Público", "lugar_fuente": "PCAP p.6 y p.7"},
+ "procedimiento": "Abierto simplificado (XML proc=9), no armonizado (PCAP p.1)",
+ "observaciones": ["Sin umbral mínimo de puntuación técnica (PCAP p.15-16, ap. D, vacío)", "Los criterios de desempate remiten a las cláusulas generales de Calvià 2000 publicadas en su perfil (PCAP p.16)"]
+}

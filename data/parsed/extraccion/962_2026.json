@@ -1,0 +1,21 @@
+{
+ "entry": "20997611",
+ "objeto": {"texto": "Mantenimiento on-site de equipos y aplicaciones informáticas del Parlamento Vasco (Vitoria-Gasteiz), en 4 lotes. Lote 1: 4 servidores Huawei RH2288H (hardware, respuesta en 8 h laborables). Lote 2: librerías de cintas IBM TS3200 (×2) y TS4300. Lote 3: centralita Shoretel/Mitel con sus aplicaciones de voz y una bolsa de 10 h. Lote 4: HPE SimpliVity. Incluye diagnóstico, repuestos, intervención presencial y escalado telefónico 8x5.", "fuente": "PCAP p.5 (ap. 1.1-1.2); PPT p.2-3"},
+ "precio": {
+  "sin_iva": "45.700 € (L1 3.700; L2 12.000; L3 17.000; L4 13.000)", "sin_iva_fuente": "PCAP p.5 (ap. 3.1)",
+  "con_iva": "55.297 € (L1 4.477; L2 14.520; L3 20.570; L4 15.730)", "con_iva_fuente": "PCAP p.5 (ap. 3.1)",
+  "valor_estimado": "45.700 €", "valor_estimado_fuente": "PCAP p.5-6 (ap. 4)",
+  "duracion": "1 año desde el 1/01/2027 (tramitación anticipada)", "duracion_fuente": "PCAP p.6 (ap. 6.1-6.2); p.5 (ap. 3.3)",
+  "prorrogas": "No", "prorrogas_fuente": "PCAP p.6 (ap. 6.4)",
+  "forma_pago": "Tanto alzado, con pagos parciales semestrales. Factura electrónica por el portal del proveedor https://enpresak.legebiltzarra.eus/ (DIR3 I00000293)", "forma_pago_fuente": "PCAP p.6 (ap. 5.1-5.2); p.10 (ap. 19.2.2 y 19.6.2)"
+ },
+ "criterios": [
+  {"criterio": "Oferta económica", "puntos": "75", "calculo": "(POE / POV) × 75; POE = oferta más económica, POV = oferta valorada", "fuente": "PCAP p.12 (ap. 22.2.2)"},
+  {"criterio": "Calidad técnica de la oferta (juicio de valor)", "puntos": "25", "calculo": "5 puntos por cada apartado presente y detallado: índice/versión/autor/contacto; equipamiento a mantener; alcance del servicio; procedimiento de escalado; medios humanos y técnicos y certificaciones", "fuente": "PCAP p.12 (ap. 22.2.1)"}
+ ],
+ "formula_precio": {"texto": "P = 75 × POE / POV (proporcional inversa)", "fuente": "PCAP p.12 (ap. 22.2.2)"},
+ "baja_temeraria": {"texto": "En cuanto al precio: no procede. En cuanto a la oferta en su conjunto: es anormal la que no garantice las condiciones salariales del personal", "fuente": "PCAP p.12-13 (ap. 22.3)"},
+ "cierre": {"fecha_hora": "10/12/2026 14:00", "fecha_fuente": "XML PLACSP. En el PCAP no consta una fecha concreta", "lugar": "Registro Telemático de Contratación Electrónica (plataforma de contratación de Euskadi)", "lugar_fuente": "PCAP p.10 (ap. 19.6.1)"},
+ "procedimiento": "Abierto simplificado, no SARA, ordinaria (PCAP p.10, ap. 20)",
+ "observaciones": ["TEMÁTICA DUDOSA: es mantenimiento de hardware e infraestructura, no desarrollo de software, web ni IA", "El PPT habla del 'año 2025' en el lote 1 (errata; el PCAP dice inicio el 1/01/2027)"]
+}

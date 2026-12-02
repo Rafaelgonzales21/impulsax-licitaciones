@@ -1,0 +1,4 @@
+data/raw/
+pliegos/
+__pycache__/
+data/parsed/entries.json

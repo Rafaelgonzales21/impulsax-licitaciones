@@ -1,0 +1,25 @@
+{
+ "entry": "21009809",
+ "docs": {"PCAP": "Pliego de cláusulas administrativas particulares.pdf (pliego tipo)", "PPT": "Pliego de prescripciones técnicas.pdf", "CUADRO": "Cuadro de características.pdf (fichero OTRO_1)"},
+ "objeto": {"texto": "Suministro (renovación, actualización y derechos de uso) de licencias DocuWare para dar continuidad a la plataforma de gestión documental on-premise ya implantada: archivado, captura con Desktop Apps, procesamiento automático, Autoindex, usuarios y accesos, y auditoría. Como prestación accesoria incluye una bolsa de 50 horas de consultoría técnica para actualización, adaptación o migración de la plataforma. Periodo: 01/01/2027-31/12/2029.", "fuente": "PPT p.1 (ap. 1-3); Cuadro de características p.1 (ap. 1)"},
+ "precio": {
+  "sin_iva": "23.170,00 € (licencias 2027 5.600 €, 2028 5.720 € y 2029 5.850 €; bolsa de 50 horas 6.000 €)", "sin_iva_fuente": "Cuadro de características p.4 (ap. 5)",
+  "con_iva": "28.035,70 €", "con_iva_fuente": "Cuadro de características p.4 (ap. 5)",
+  "valor_estimado": "23.170,00 €", "valor_estimado_fuente": "Cuadro de características p.4 (ap. 5)",
+  "duracion": "36 meses desde que el adjudicatario acepta la resolución de adjudicación. El PPT indica 01/01/2027-31/12/2029. Tramitación anticipada", "duracion_fuente": "Cuadro de características p.5 (ap. 7) y p.4 (ap. 6); PPT p.1",
+  "prorrogas": "No consta prórroga ('Ampliación de plazo: no procede')", "prorrogas_fuente": "Cuadro de características p.5 (ap. 7)",
+  "forma_pago": "Una factura por cada año de licencia más las horas técnicas que se usen, justificadas. Por FACe y conformada por el responsable del servicio. DIR3: L01390759 (oficina contable, órgano gestor y unidad tramitadora)", "forma_pago_fuente": "Cuadro de características p.14 (ap. 29)"
+ },
+ "criterios": [
+  {"criterio": "Precio", "puntos": "75", "calculo": "P = 75 × (PL − Pov) / (PL − Pob); PL = precio de licitación, Pov = oferta valorada, Pob = oferta más baja", "fuente": "Cuadro de características p.8-9"},
+  {"criterio": "Experiencia en DocuWare (total)", "puntos": "25", "calculo": "Suma de los tres apartados siguientes", "fuente": "Cuadro de características p.9-10"},
+  {"criterio": "  Años como Partner acreditado", "puntos": "10", "calculo": ">5 años: 2; >10: 5; >15: 8; >20: 10", "fuente": "Cuadro de características p.9"},
+  {"criterio": "  Entornos on-premise de complejidad equivalente", "puntos": "10", "calculo": "1-2: 2; 3-4: 4; 6-7: 8; 8 o más: 10 (el pliego no menciona 5 entornos)", "fuente": "Cuadro de características p.9"},
+  {"criterio": "  Técnicos certificados", "puntos": "5", "calculo": "1: 1; 2: 3; 3: 4; 4 o más: 5", "fuente": "Cuadro de características p.10"}
+ ],
+ "formula_precio": {"texto": "P = 75 × (PL − Pov) / (PL − Pob): lineal sobre la baja, con 75 puntos para la más baja y 0 si se oferta al tipo", "fuente": "Cuadro de características p.8-9"},
+ "baja_temeraria": {"texto": "Anormal o desproporcionada si es inferior en más de 10 puntos porcentuales a la media aritmética de las ofertas admitidas. Se tramita según el art. 149 LCSP", "fuente": "Cuadro de características p.11 (ap. 18)"},
+ "cierre": {"fecha_hora": "10/12/2026 23:59", "fecha_fuente": "XML PLACSP. El cuadro fija 10 días hábiles desde la publicación con fin a las 23:59 (p.6, ap. 10)", "lugar": "Electrónica a través de la Plataforma de Contratación del Sector Público. Consultas: compras@santander.es", "lugar_fuente": "Cuadro de características p.7 (ap. 15)"},
+ "procedimiento": "Abierto súper-simplificado, art. 159.6 LCSP (Cuadro de características p.5, ap. 9)",
+ "observaciones": ["La escala de entornos on-premise salta de '3 o 4' a '6 o 7' (5 entornos no puntúa según el texto literal)", "Sin umbral mínimo técnico (p.10)"]
+}

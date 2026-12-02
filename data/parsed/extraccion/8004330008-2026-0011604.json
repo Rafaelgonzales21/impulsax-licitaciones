@@ -1,0 +1,25 @@
+{
+ "entry": "20997641",
+ "objeto": {"texto": "Suministro de la plataforma GLPI (helpdesk e inventario TI) en SaaS, con suscripción de licencias de productos GLPI y su mantenimiento y soporte, para la Diputació de Tarragona y los Consells Comarcals del Camp de Tarragona, Terres de l'Ebre y Baix Penedès. Las mejoras puntuables incluyen plugins de IA (automatización de tickets, asistente virtual, mantenimiento predictivo), control remoto integrado, integración con SITMUN por API, analítica y notificaciones push o app móvil para técnicos.", "fuente": "PCAP p.1 (quadre resum, ap. B); PCAP p.41-43 (Annex XII)"},
+ "precio": {
+  "sin_iva": "57.600,00 €", "sin_iva_fuente": "PCAP p.3 (ap. E)",
+  "con_iva": "69.696,00 € (IVA 21 %: 12.096,00 €)", "con_iva_fuente": "PCAP p.3 (ap. E)",
+  "valor_estimado": "59.904,00 € (57.600 € + modificaciones previstas del 4 %: 2.304 €)", "valor_estimado_fuente": "PCAP p.3 (ap. F)",
+  "duracion": "4 años; inicio previsto el 01/01/2027 o en la formalización si es posterior. Anualidades 2027-2030", "duracion_fuente": "PCAP p.4 (ap. I, K, L)",
+  "prorrogas": "No", "prorrogas_fuente": "PCAP p.4 (ap. L)",
+  "forma_pago": "Pagos anuales al inicio de cada año de suscripción (2027, 2028, 2029 y 2030), una vez activadas las suscripciones y comprobadas por los técnicos de la Diputació. DIR3: OC/OG L02000043, UT GE0017682", "forma_pago_fuente": "PCAP p.5-6 (ap. X)"
+ },
+ "criterios": [
+  {"criterio": "1. Oferta económica", "puntos": "20", "calculo": "Pv = [1 − ((Ov − Om) / IL) × (1 / VP)] × P; IL = 57.600 €, VP = 1, P = 20. Om = oferta mínima, Ov = oferta valorada (sin IVA)", "fuente": "PCAP p.41 (Annex XII); fórmula en imagen, verificada visualmente"},
+  {"criterio": "2.1 Disponibilidad de la plataforma (mínimo 99,00 %)", "puntos": "10", "calculo": "99,01-99,49 %: 2; 99,50-99,74 %: 5; ≥99,75 %: 10, acreditado con certificado del proveedor cloud", "fuente": "PCAP p.41"},
+  {"criterio": "2.2 Mejoras de mantenimiento", "puntos": "15", "calculo": "I. Ampliación de horario: 2 / 3,5 / 5. II. Paradas de mantenimiento fuera de horario: 2 / 3,5 / 5. III. Copias de seguridad (diaria con retención de 15 d; 2 al día con 30 d; 2 al día con regla 3-2-1 y 60 d): 2 / 3,5 / 5", "fuente": "PCAP p.41-42"},
+  {"criterio": "2.3 Plugins adicionales e IA", "puntos": "30", "calculo": "Control remoto integrado 10; automatización del helpdesk y tickets 10; asistente virtual con respuestas inteligentes 5; mantenimiento predictivo de activos 5", "fuente": "PCAP p.42-43"},
+  {"criterio": "2.4 Explotación de datos e integración", "puntos": "15", "calculo": "Analítica integrada 10; integración con SITMUN (API) 5", "fuente": "PCAP p.43"},
+  {"criterio": "2.5 Movilidad", "puntos": "10", "calculo": "Notificaciones push o por chat (Teams/Slack/Telegram…) 7; gestión documental desde el móvil (foto al ticket, ficheros, base de conocimiento) 3", "fuente": "PCAP p.43"}
+ ],
+ "formula_precio": {"texto": "Pv = [1 − (Ov − Om)/57.600] × 20: lineal, pierde puntos según la diferencia con la oferta mínima en relación con el presupuesto", "fuente": "PCAP p.41 (imagen)"},
+ "baja_temeraria": {"texto": "Se calcula sobre la PUNTUACIÓN, no sobre el precio. Con 1 licitador: anormal si cumple a la vez que su oferta económica es un 25 % más baja que el presupuesto de licitación y que su puntuación en los criterios distintos del precio es superior al 80 % de la puntuación total (literal del pliego). Con 2: si su puntuación total supera en más de un 20 % a la más baja. Con 3 o más: si supera en más de un 10 % la media de puntuaciones; si hay puntuaciones por debajo del 90 % de la media, se excluyen antes de recalcularla. Justificación en 5 días hábiles como máximo", "fuente": "PCAP p.43-44 (Annex XII); p.17 (cl. 2.2.9)"},
+ "cierre": {"fecha_hora": "02/12/2026 14:00", "fecha_fuente": "XML PLACSP. El PCAP remite al anuncio del perfil de contratante", "lugar": "Electrónica por la Plataforma de contractació electrònica de la Diputació de Tarragona (https://pdc.diputaciodetarragona.cat/), con alta previa en su registro de licitadores", "lugar_fuente": "PCAP p.13"},
+ "procedimiento": "Abierto simplificado abreujat (súper simplificado), ordinario (PCAP p.3)",
+ "observaciones": ["El plazo cierra pronto: 02/12/2026", "Pliego en catalán", "Desempate: primero la oferta más económica y después criterios sociales (p.44)"]
+}

@@ -1,0 +1,3509 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Licitaciones TIC 24/11/2026</title>
+    <style>
+      :root {
+        --bg: #f7f7f5;
+        --card: #fff;
+        --ink: #1d1d1b;
+        --muted: #6b6b66;
+        --line: #e4e3de;
+        --accent: #1f5fae;
+        --accent-soft: #e8f0fa;
+        --warn: #8a5a00;
+        --warn-soft: #fff4dc;
+        --bad: #a12a2a;
+        --bad-soft: #fbe9e9;
+        --ok: #1d6b3a;
+        --ok-soft: #e5f4ea;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #151514;
+          --card: #1f1f1d;
+          --ink: #ecebe6;
+          --muted: #a3a29c;
+          --line: #34332f;
+          --accent: #7fb0ef;
+          --accent-soft: #1d2a3a;
+          --warn: #f0c062;
+          --warn-soft: #3a2e14;
+          --bad: #f08c8c;
+          --bad-soft: #3a1d1d;
+          --ok: #7fd39b;
+          --ok-soft: #173022;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #151514;
+        --card: #1f1f1d;
+        --ink: #ecebe6;
+        --muted: #a3a29c;
+        --line: #34332f;
+        --accent: #7fb0ef;
+        --accent-soft: #1d2a3a;
+        --warn: #f0c062;
+        --warn-soft: #3a2e14;
+        --bad: #f08c8c;
+        --bad-soft: #3a1d1d;
+        --ok: #7fd39b;
+        --ok-soft: #173022;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.55 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 16px 64px;
+      }
+      h1 {
+        font-size: 1.7rem;
+        margin: 0 0 4px;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 40px 0 12px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid var(--line);
+      }
+      h3 {
+        font-size: 1rem;
+        margin: 18px 0 8px;
+        color: var(--accent);
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin: 14px 0;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+        margin: 18px 0;
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .kpi b {
+        display: block;
+        font-size: 1.6rem;
+        line-height: 1.1;
+      }
+      .kpi span {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      ul.crit {
+        margin: 6px 0 0;
+        padding-left: 20px;
+      }
+      ul.crit li {
+        margin: 4px 0;
+      }
+      .tbl {
+        width: 100%;
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 7px 9px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        background: var(--accent-soft);
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+      }
+      td.num {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      a {
+        color: var(--accent);
+      }
+      .src {
+        display: block;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-style: italic;
+        margin-top: 2px;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        padding: 1px 8px;
+        border-radius: 99px;
+        font-weight: 600;
+        margin-left: 6px;
+        vertical-align: middle;
+      }
+      .b-warn {
+        background: var(--warn-soft);
+        color: var(--warn);
+      }
+      .b-ok {
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+      .b-bad {
+        background: var(--bad-soft);
+        color: var(--bad);
+      }
+      .alert {
+        background: var(--warn-soft);
+        color: var(--ink);
+        border-left: 4px solid var(--warn);
+        padding: 8px 12px;
+        border-radius: 6px;
+        margin: 10px 0;
+        font-size: 0.9rem;
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 4px 12px;
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+      }
+      .meta dt {
+        color: var(--muted);
+      }
+      .meta dd {
+        margin: 0;
+        word-break: break-word;
+      }
+      .blocks {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .block {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 14px;
+      }
+      .block.full {
+        grid-column: 1/-1;
+      }
+      .block h3 {
+        margin-top: 4px;
+      }
+      nav.toc {
+        columns: 2;
+        font-size: 0.9rem;
+      }
+      nav.toc a {
+        display: block;
+        padding: 2px 0;
+      }
+      details summary {
+        cursor: pointer;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      @media (max-width: 760px) {
+        .blocks {
+          grid-template-columns: 1fr;
+        }
+        .meta {
+          grid-template-columns: 1fr;
+        }
+        nav.toc {
+          columns: 1;
+        }
+        h1 {
+          font-size: 1.35rem;
+        }
+      }
+      @media print {
+        th {
+          position: static;
+        }
+        .card {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Licitaciones de desarrollo web, software e IA &lt; 70.000 €</h1>
+      <p class="sub">
+        Anuncios de licitación publicados en España el <b>24/11/2026</b> ·
+        Fuente: datos abiertos de PLACSP · Generado el 30/11/2026 21:48
+      </p>
+      <div class="kpis">
+        <div class="kpi"><b>13</b><span>en la lista principal</span></div>
+        <div class="kpi"><b>3</b><span>dudosas (lista aparte)</span></div>
+        <div class="kpi"><b>9</b><span>excluidas en revisión manual</span></div>
+        <div class="kpi"><b>8</b><span>excluidas por republicación</span></div>
+      </div>
+      <section class="card">
+        <h3 style="margin-top: 0">Criterios aplicados</h3>
+        <ul class="crit">
+          <li>
+            <b>Fuente:</b> ZIP mensuales 2026-11 de los dos feeds de PLACSP:
+            <i>licitacionesPerfilesContratanteCompleto3</i> (perfiles) y
+            <i>PlataformasAgregadasSinMenores</i> (plataformas autonómicas). Sin
+            contratos menores. Se toma la última versión de cada entry y se
+            descartan los borrados.
+          </li>
+          <li>
+            <b>Fecha:</b> la <u>primera</u> publicación del anuncio de
+            licitación (DOC_CN) en el perfil del contratante debe ser el
+            24/11/2026. No se usa el &lt;updated&gt;. Los DOC_CN re-emitidos ese
+            día por modificación de un anuncio anterior se excluyen.
+          </li>
+          <li>
+            <b>Importe:</b> presupuesto base de licitación sin IVA &lt; 70.000
+            €. Si tiene lotes y el total ≥ 70.000 € con algún lote por debajo,
+            va a dudosas. En Galicia el XML trae el importe con IVA en el campo
+            sin IVA; se ha corregido con el PCAP.
+          </li>
+          <li>
+            <b>Temática:</b> CPV 72xxxxxx, 48xxxxxx (incluye 72413000) o
+            palabras clave en el título, más revisión manual con el PPT (se
+            excluye hardware, telecomunicaciones y falsos positivos como
+            «licencia de uso» de dominio público).
+          </li>
+          <li>
+            <b>Datos de pliegos:</b> cada dato cita documento y página del PDF.
+            Las fórmulas que eran imagen se han verificado visualmente. «No
+            consta» si no aparece. La fecha y hora de cierre son las del XML
+            (TenderSubmissionDeadlinePeriod), contrastadas con el PCAP y
+            auditadas de forma independiente (ver
+            <i>salida/verificacion.md</i>).
+          </li>
+        </ul>
+      </section>
+      <h2>Tabla resumen</h2>
+      <div class="tbl card" style="padding: 0">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Expediente</th>
+              <th>Órgano</th>
+              <th>Título</th>
+              <th>Sin IVA</th>
+              <th>Con IVA</th>
+              <th>Valor estimado</th>
+              <th>Cierre</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><a href="#f1">8004330008-2026-0011604</a></td>
+              <td>Diputació de Tarragona</td>
+              <td>
+                L’objecte d’aquest contracte és el subministrament de la
+                plataforma GLPI en modalitat SaaS (Software as a Service), model
+                de distribució on les aplicacions informàtiques s’allotgen al
+                núvol i s’utilitzen a través d’internet, amb la subscripció de
+                les llicències dels productes GLPI i de manteniment i suport per
+                la Diputació de Tarragona i els Consells Comarcals del Camp de
+                Tarragona, Terres de l’Ebre i Baix Penedès.
+              </td>
+              <td class="num">57.600,00 €</td>
+              <td class="num">69.696,00 €</td>
+              <td class="num">59.904,00 €</td>
+              <td class="num">02/12/2026 14:00</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><a href="#f2">2611MS04</a></td>
+              <td>
+                Corporació Catalana de Mitjans Audiovisuals, SA (CCMA, SA)
+              </td>
+              <td>
+                Renovar per un any més la subscripció de les llicències de
+                RedHat actuals. * 17 Red Hat Enterprise Linux Server, Standard
+                (Physical or Virtual Nodes) * 1 Red Hat JBoss Enterprise
+                Application Platform, 16-Core Standard
+              </td>
+              <td class="num">22.000,00 €</td>
+              <td class="num">26.620,00 €</td>
+              <td class="num">22.000,00 €</td>
+              <td class="num">09/12/2026 13:00</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><a href="#f3">914787/26</a></td>
+              <td>Àrea Metropolitana de Barcelona</td>
+              <td>
+                Contracte administratiu de subministrament consistent en la
+                subscripció de llicencies del programari BIMcollab
+              </td>
+              <td class="num">32.793,00 €</td>
+              <td class="num">39.679,53 €</td>
+              <td class="num">32.793,00 €</td>
+              <td class="num">09/12/2026 14:00</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><a href="#f4">CONMIX-0310/2026</a></td>
+              <td>Ajuntament de Reus</td>
+              <td>
+                L’objecte del contracte és el subministrament d’un sistema de
+                digitalització i classificació automàtica de documents de
+                l’arxiu en paper de recursos humans (RRHH) i d’un xatbot per
+                l’espai laboral. L’objecte del contracte inclou el següent: -
+                Subministrament d’un sistema de digitalització i classificació
+                automatitzat de documents en format paper de l’arxiu de RRHH
+                usant IA i garantir el seu funcionament i suport tècnic al núvol
+                durant 1 any fins que finalitzi el procés de digitalització que
+                farà el personal de RRHH. - Subministrament d’un Assistent
+                Virtual web o Xatbot conversacional integrat a l’espai laboral
+                de la intranet municipal per realitzar consultes sobre la
+                normativa, instruccions i conveni laboral, explotant de forma
+                intel·ligent la documentació prèviament carregada usant IA
+                Generativa.
+              </td>
+              <td class="num">28.181,76 €</td>
+              <td class="num">34.099,93 €</td>
+              <td class="num">33.818,11 €</td>
+              <td class="num">09/12/2026 23:59</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><a href="#f5">2026-065</a></td>
+              <td>Gerencia Calviá 2000</td>
+              <td>
+                Contrato mixto de suministro en modalidad SAAS de la aplicación
+                de gestión de recursos humanos y nóminas A3NNUVA y servicio de
+                mantenimiento
+              </td>
+              <td class="num">60.450,00 €</td>
+              <td class="num">73.144,50 €</td>
+              <td class="num">60.450,00 €</td>
+              <td class="num">09/12/2026 23:59</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><a href="#f6">2026CONTRA000112</a></td>
+              <td>
+                Teniente de Alcalde de Contratación del Ayuntamiento de
+                Antequera
+              </td>
+              <td>
+                La adquisición de tres licencias de Autodesk Architecture,
+                Engineering and Construcction Collection, para el departamento
+                de Urbanismo del Ayuntamiento de Antequera, con una vigencia de
+                tres años, así como el servicio de soporte técnico necesario
+                para su instalación y mantenimiento durante dicho periodo.
+              </td>
+              <td class="num">33.600,00 €</td>
+              <td class="num">40.656,00 €</td>
+              <td class="num">33.600,00 €</td>
+              <td class="num">09/12/2026 23:59</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><a href="#f7">26/ANT/59252</a></td>
+              <td>Rectorado de la Universidad de Sevilla</td>
+              <td>
+                Suministro final de la licencia Signals ChemDraw University
+                Edition Medium 151 a 300 usuarios con cobertura de servicios de
+                mantenimiento y soporte, siendo necesaria para la docencia en la
+                Universidad de Sevilla.
+              </td>
+              <td class="num">21.098,00 €</td>
+              <td class="num">25.528,58 €</td>
+              <td class="num">21.098,00 €</td>
+              <td class="num">10/12/2026 18:00</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><a href="#f8">2026000129/SERV/HAC</a></td>
+              <td>
+                Concejalía Delegada de Modernización Administrativa y
+                Digitalización del Ayuntamiento de Burgos
+              </td>
+              <td>
+                Servicio de mantenimiento del sistema de control de presencia y
+                de las tabletas de firma electrónica biométrica
+              </td>
+              <td class="num">25.200,00 € por 3 años</td>
+              <td class="num">30.492,00 €</td>
+              <td class="num">42.000,00 €</td>
+              <td class="num">10/12/2026 23:59</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><a href="#f9">310/26</a></td>
+              <td>Junta de Gobierno del Ayuntamiento de Santander</td>
+              <td>
+                Suministro de Licencias DocuWare y bolsa de horas para
+                actuaciones técnicas de la plataforma.
+              </td>
+              <td class="num">23.170,00 €</td>
+              <td class="num">28.035,70 €</td>
+              <td class="num">23.170,00 €</td>
+              <td class="num">10/12/2026 23:59</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><a href="#f10">PcPG/2026/829652</a></td>
+              <td>
+                Axencia para a Modernización Tecnolóxica de Galicia (AMTEGA)
+              </td>
+              <td>
+                AMT-2027-0009: Contratación del suministro de las suscripciones
+                del software comercial para la textualización y el dictado Invox
+                en el Instituto de Medicina Legal de Galicia
+              </td>
+              <td class="num">24.000,00 €</td>
+              <td class="num">29.040,00 €</td>
+              <td class="num">24.000,00 €</td>
+              <td class="num">11/12/2026 14:00</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td><a href="#f11">300/2026/00590</a></td>
+              <td>Área de Gobierno de Cultura, Turismo y Deporte</td>
+              <td>
+                Contrato de suministro de una plataforma para la gestión de
+                clubs de lectura virtuales y las licencias de ebooks necesarias
+                para su desarrollo
+              </td>
+              <td class="num">28.820,96 €</td>
+              <td class="num">34.873,36 €</td>
+              <td class="num">57.641,92 €</td>
+              <td class="num">11/12/2026 23:59</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td><a href="#f12">2026/CO_SSUM/0046</a></td>
+              <td>
+                Ayuntamiento de Vitoria-Gasteiz-Concejala Delegada del
+                Departamento de Modernización de la Administración
+              </td>
+              <td>
+                Renovación soporte y mantenimiento de 10 licencias perpetuas
+                CA-PLEX
+              </td>
+              <td class="num">44.628,09 €</td>
+              <td class="num">54.000,00 €</td>
+              <td class="num">44.628,09 €</td>
+              <td class="num">16/12/2026 14:00</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td><a href="#f13">006_26001719</a></td>
+              <td>Institut de Cultura de Barcelona</td>
+              <td>
+                Les prestacions consisteixen en el servei d’oficina tècnica
+                especialitzada per donar suport a la planificació, coordinació i
+                seguiment dels projectes web impulsats per l’Institut de Cultura
+                de Barcelona (ICUB), així com per aportar capacitat d’anàlisi i
+                suport tècnic en la definició de solucions tecnològiques en
+                l’àmbit digital.
+              </td>
+              <td class="num">57.953,80 €</td>
+              <td class="num">70.124,10 €</td>
+              <td class="num">278.178,24 €</td>
+              <td class="num">28/12/2026 12:00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Fichas</h2>
+      <section class="card" id="f1">
+        <h2 style="margin-top: 0; border: 0">
+          1. 8004330008-2026-0011604 — L’objecte d’aquest contracte és el
+          subministrament de la plataforma GLPI en modalitat SaaS (Software as a
+          Service), model de distribució on les aplicacions informàtiques
+          s’allotgen al núvol i s’utilitzen a través d’internet, amb la
+          subscripció de les llicències dels productes GLPI i de manteniment i
+          suport per la Diputació de Tarragona i els Consells Comarcals del Camp
+          de Tarragona, Terres de l’Ebre i Baix Penedès.
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Diputació de Tarragona</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contractaciopublica.cat/ca/detall-publicacio/eed8f7af-3fd6-4bdd-b7a7-de98a64f5c05/300948818"
+              target="_blank"
+              rel="noopener"
+              >https://contractaciopublica.cat/ca/detall-publicacio/eed8f7af-3fd6-4bdd-b7a7-de98a64f5c05/300948818</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed agregadas</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto simplificado abreujat (súper simplificado), ordinario (PCAP
+            p.3)
+          </dd>
+          <dt>CPV</dt>
+          <dd>48331000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Suministro de la plataforma GLPI (helpdesk e inventario TI) en
+              SaaS, con suscripción de licencias de productos GLPI y su
+              mantenimiento y soporte, para la Diputació de Tarragona y los
+              Consells Comarcals del Camp de Tarragona, Terres de l&#x27;Ebre y
+              Baix Penedès. Las mejoras puntuables incluyen plugins de IA
+              (automatización de tickets, asistente virtual, mantenimiento
+              predictivo), control remoto integrado, integración con SITMUN por
+              API, analítica y notificaciones push o app móvil para técnicos.
+            </p>
+            <span class="src"
+              >PCAP p.1 (quadre resum, ap. B); PCAP p.41-43 (Annex XII)</span
+            >
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>57.600,00 €<span class="src">PCAP p.3 (ap. E)</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    69.696,00 € (IVA 21 %: 12.096,00 €)<span class="src"
+                      >PCAP p.3 (ap. E)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    59.904,00 € (57.600 € + modificaciones previstas del 4 %:
+                    2.304 €)<span class="src">PCAP p.3 (ap. F)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    4 años; inicio previsto el 01/01/2027 o en la formalización
+                    si es posterior. Anualidades 2027-2030<span class="src"
+                      >PCAP p.4 (ap. I, K, L)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>No<span class="src">PCAP p.4 (ap. L)</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Pagos anuales al inicio de cada año de suscripción (2027,
+                    2028, 2029 y 2030), una vez activadas las suscripciones y
+                    comprobadas por los técnicos de la Diputació. DIR3: OC/OG
+                    L02000043, UT GE0017682<span class="src"
+                      >PCAP p.5-6 (ap. X)</span
+                    >
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. Oferta económica</td>
+                    <td class="num">20</td>
+                    <td>
+                      Pv = [1 − ((Ov − Om) / IL) × (1 / VP)] × P; IL = 57.600 €,
+                      VP = 1, P = 20. Om = oferta mínima, Ov = oferta valorada
+                      (sin IVA)<span class="src"
+                        >PCAP p.41 (Annex XII); fórmula en imagen, verificada
+                        visualmente</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      2.1 Disponibilidad de la plataforma (mínimo 99,00 %)
+                    </td>
+                    <td class="num">10</td>
+                    <td>
+                      99,01-99,49 %: 2; 99,50-99,74 %: 5; ≥99,75 %: 10,
+                      acreditado con certificado del proveedor cloud<span
+                        class="src"
+                        >PCAP p.41</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2.2 Mejoras de mantenimiento</td>
+                    <td class="num">15</td>
+                    <td>
+                      I. Ampliación de horario: 2 / 3,5 / 5. II. Paradas de
+                      mantenimiento fuera de horario: 2 / 3,5 / 5. III. Copias
+                      de seguridad (diaria con retención de 15 d; 2 al día con
+                      30 d; 2 al día con regla 3-2-1 y 60 d): 2 / 3,5 / 5<span
+                        class="src"
+                        >PCAP p.41-42</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2.3 Plugins adicionales e IA</td>
+                    <td class="num">30</td>
+                    <td>
+                      Control remoto integrado 10; automatización del helpdesk y
+                      tickets 10; asistente virtual con respuestas inteligentes
+                      5; mantenimiento predictivo de activos 5<span class="src"
+                        >PCAP p.42-43</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2.4 Explotación de datos e integración</td>
+                    <td class="num">15</td>
+                    <td>
+                      Analítica integrada 10; integración con SITMUN (API)
+                      5<span class="src">PCAP p.43</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2.5 Movilidad</td>
+                    <td class="num">10</td>
+                    <td>
+                      Notificaciones push o por chat (Teams/Slack/Telegram…) 7;
+                      gestión documental desde el móvil (foto al ticket,
+                      ficheros, base de conocimiento) 3<span class="src"
+                        >PCAP p.43</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> Pv = [1 − (Ov − Om)/57.600] × 20:
+              lineal, pierde puntos según la diferencia con la oferta mínima en
+              relación con el presupuesto<span class="src"
+                >PCAP p.41 (imagen)</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Se calcula sobre la PUNTUACIÓN,
+              no sobre el precio. Con 1 licitador: anormal si cumple a la vez
+              que su oferta económica es un 25 % más baja que el presupuesto de
+              licitación y que su puntuación en los criterios distintos del
+              precio es superior al 80 % de la puntuación total (literal del
+              pliego). Con 2: si su puntuación total supera en más de un 20 % a
+              la más baja. Con 3 o más: si supera en más de un 10 % la media de
+              puntuaciones; si hay puntuaciones por debajo del 90 % de la media,
+              se excluyen antes de recalcularla. Justificación en 5 días hábiles
+              como máximo<span class="src"
+                >PCAP p.43-44 (Annex XII); p.17 (cl. 2.2.9)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 02/12/2026 14:00<span class="src"
+                >XML PLACSP. El PCAP remite al anuncio del perfil de
+                contratante</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Electrónica por la Plataforma de
+              contractació electrònica de la Diputació de Tarragona
+              (https://pdc.diputaciodetarragona.cat/), con alta previa en su
+              registro de licitadores<span class="src">PCAP p.13</span>
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>El plazo cierra pronto: 02/12/2026</li>
+            <li>Pliego en catalán</li>
+            <li>
+              Desempate: primero la oferta más económica y después criterios
+              sociales (p.44)
+            </li>
+          </ul>
+        </details>
+      </section>
+      <section class="card" id="f2">
+        <h2 style="margin-top: 0; border: 0">
+          2. 2611MS04 — Renovar per un any més la subscripció de les llicències
+          de RedHat actuals. * 17 Red Hat Enterprise Linux Server, Standard
+          (Physical or Virtual Nodes) * 1 Red Hat JBoss Enterprise Application
+          Platform, 16-Core Standard
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Corporació Catalana de Mitjans Audiovisuals, SA (CCMA, SA)</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contractaciopublica.cat/ca/detall-publicacio/4f2c6e23-791f-4bcb-abf9-fda32fbc0089/300947898"
+              target="_blank"
+              rel="noopener"
+              >https://contractaciopublica.cat/ca/detall-publicacio/4f2c6e23-791f-4bcb-abf9-fda32fbc0089/300947898</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed agregadas</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto &#x27;més simplificat&#x27; (súper simplificado), ordinario
+            (PCAP p.19, ap. D)
+          </dd>
+          <dt>CPV</dt>
+          <dd>48700000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Renovación por un año más de las suscripciones de licencias Red
+              Hat de la CCMA: 17 suscripciones de Red Hat Enterprise Linux
+              Server Standard (nodos físicos o virtuales) repartidas en 7
+              contratos Red Hat, y 1 de Red Hat JBoss Enterprise Application
+              Platform de 16 núcleos. Todas tienen mantenimiento hasta el
+              14/01/2027.
+            </p>
+            <span class="src"
+              >PPT p.1 (ap. 1-2); PCAP p.18 (quadre, ap. A)</span
+            >
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    22.000,00 € (costes directos 17.600 € + indirectos,
+                    etc.)<span class="src">PCAP p.18 (quadre, ap. B2)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    26.620,00 €<span class="src"
+                      >PCAP p.18 (quadre, ap. B2)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    22.000,00 €<span class="src"
+                      >PCAP p.18 (quadre, ap. B1)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    1 año<span class="src">PCAP p.19 (quadre, ap. C)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>No<span class="src">PCAP p.19 (quadre, ap. C)</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Transferencia el día 30 del mes siguiente a la fecha de la
+                    factura. La factura debe tener como máximo fecha del día 30
+                    del mes en que se ejecuten las prestaciones (con plazo de
+                    recepción en la CCMA)<span class="src"
+                      >PCAP p.8 (cl. 16.1)</span
+                    >
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      Proposición económica (precio máximo 22.000 € sin IVA)
+                    </td>
+                    <td class="num">100</td>
+                    <td>
+                      P = N × (Om / Ov); N = 100, Om = oferta más económica, Ov
+                      = oferta valorada. Oferta en blanco = precio máximo; 0 € =
+                      1 €; por encima del máximo, excluida<span class="src"
+                        >PCAP p.20-21 (quadre, ap. H)</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> P = 100 × Om / Ov (proporcional
+              inversa)<span class="src">PCAP p.20 (quadre, ap. H)</span>
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Anormal si el precio es un 20 %
+              inferior a la media de las ofertas presentadas (art. 149
+              LCSP)<span class="src">PCAP p.21 (quadre, ap. H)</span>
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 09/12/2026 13:00<span class="src"
+                >XML PLACSP (hora exacta 13:00:59). En el PCAP no consta la
+                fecha; las consultas se admiten hasta el 4/12/2026 (p.5, cl.
+                9.4)</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Electrónica con la herramienta Sobre
+              Digital de la Plataforma de Serveis de Contractació Pública
+              (perfil CCMA SA), en un único fichero<span class="src"
+                >PCAP p.5-6 (cl. 9-10); p.19 (ap. F)</span
+              >
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>No se exige solvencia (ap. E1: no aplica)</li>
+            <li>
+              La hora del XML es 13:00:59; seguramente se quería indicar 13:00
+            </li>
+          </ul>
+        </details>
+      </section>
+      <section class="card" id="f3">
+        <h2 style="margin-top: 0; border: 0">
+          3. 914787/26 — Contracte administratiu de subministrament consistent
+          en la subscripció de llicencies del programari BIMcollab
+        </h2>
+        <div class="alert">
+          ⚠️ El PPT dice que el mantenimiento actual era válido &#x27;hasta
+          octubre de 2024&#x27; (probable errata o texto heredado)
+        </div>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Àrea Metropolitana de Barcelona</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contractaciopublica.cat/ca/detall-publicacio/570d7a9a-2ec6-4a26-89d0-4990beadccff/300948704"
+              target="_blank"
+              rel="noopener"
+              >https://contractaciopublica.cat/ca/detall-publicacio/570d7a9a-2ec6-4a26-89d0-4990beadccff/300948704</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed agregadas</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto simplificado abreujat (art. 159.6 LCSP) (PCAP p.7, cl. 9)
+          </dd>
+          <dt>CPV</dt>
+          <dd>48000000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Suministro de suscripciones de software BIM para el AMB
+              (metodología BIM en actuaciones de arquitectura): BIMcollab Zoom
+              Pro (2 licencias flotantes o concurrentes) y BIMcollab Nexus
+              Premium Plan (50 usuarios), durante 36 meses. Es la renovación de
+              las suscripciones actuales (detección de colisiones, gestión de
+              incidencias en BCF y colaboración en Nexus). El adjudicatario debe
+              ser distribuidor autorizado por KUBUS B.V.
+            </p>
+            <span class="src">PPT p.1-2; PCAP p.5 (cl. 4.6)</span>
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    32.793,00 €<span class="src">PCAP p.5 (cl. 5.1)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    39.679,53 € (IVA 6.886,53 €). Anualidades con IVA: 13.226,51
+                    € en 2027, 2028 y 2029<span class="src"
+                      >PCAP p.6 (cl. 5.4 y 7)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    32.793,00 €<span class="src">PCAP p.6 (cl. 5.3)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    3 años (36 meses)<span class="src"
+                      >PCAP p.7 (cl. 8); PPT p.2</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>
+                    No se prevé ninguna prórroga<span class="src"
+                      >PCAP p.7 (cl. 8)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Una factura por cada una de las 3 anualidades, autorizada
+                    por el responsable del contrato una vez verificado el
+                    suministro de las licencias. Adjudicación condicionada a la
+                    aprobación definitiva del presupuesto de 2027<span
+                      class="src"
+                      >PCAP p.17 (cl. 23.1); p.7 (cl. 7)</span
+                    >
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Importe total (IVA excluido) de las suscripciones</td>
+                    <td class="num">100</td>
+                    <td>
+                      Pot = (Pr − Of) / (Pr − Oe) × 100; Pr = precio de
+                      referencia, Oe = oferta más económica, Of = oferta
+                      valorada. Al tipo: 0 puntos; por encima del presupuesto:
+                      excluida<span class="src"
+                        >PCAP p.7-8 (cl. 10); fórmula en imagen, verificada
+                        visualmente</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> Pot = 100 × (Pr − Of) / (Pr − Oe):
+              lineal sobre la baja<span class="src">PCAP p.8 (imagen)</span>
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Parámetros del art. 85 RGLCAP
+              (art. 149 LCSP)<span class="src">PCAP p.8 (cl. 10)</span>
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 09/12/2026 14:00<span class="src"
+                >XML PLACSP. En el PCAP no consta una fecha concreta</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Electrónica por la herramienta Sobre
+              Digital de la Plataforma de Serveis de Contractació Pública de
+              Catalunya (perfil del AMB). Hay que estar inscrito en RELIC o
+              ROLECE<span class="src">PCAP p.9 (cl. 11.6); p.5 (cl. 4)</span>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="card" id="f4">
+        <h2 style="margin-top: 0; border: 0">
+          4. CONMIX-0310/2026 — L’objecte del contracte és el subministrament
+          d’un sistema de digitalització i classificació automàtica de documents
+          de l’arxiu en paper de recursos humans (RRHH) i d’un xatbot per
+          l’espai laboral. L’objecte del contracte inclou el següent: -
+          Subministrament d’un sistema de digitalització i classificació
+          automatitzat de documents en format paper de l’arxiu de RRHH usant IA
+          i garantir el seu funcionament i suport tècnic al núvol durant 1 any
+          fins que finalitzi el procés de digitalització que farà el personal de
+          RRHH. - Subministrament d’un Assistent Virtual web o Xatbot
+          conversacional integrat a l’espai laboral de la intranet municipal per
+          realitzar consultes sobre la normativa, instruccions i conveni
+          laboral, explotant de forma intel·ligent la documentació prèviament
+          carregada usant IA Generativa.
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Ajuntament de Reus</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contractaciopublica.cat/ca/detall-publicacio/d1a0b606-81fb-462d-b1c7-4766eb3b33f6/300948441"
+              target="_blank"
+              rel="noopener"
+              >https://contractaciopublica.cat/ca/detall-publicacio/d1a0b606-81fb-462d-b1c7-4766eb3b33f6/300948441</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed agregadas</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto simplificado abreujat (art. 159.6 LCSP), solo criterios
+            automáticos (PCAP p.13 y p.30)
+          </dd>
+          <dt>CPV</dt>
+          <dd>72212220, 48983000, 72420000, 72200000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Suministro de dos soluciones basadas en IA para el Ajuntament de
+              Reus. (1) Sistema de digitalización y clasificación automática con
+              IA del archivo en papel de RR. HH., con funcionamiento y soporte
+              en la nube durante 1 año mientras el personal de RR. HH.
+              digitaliza. (2) Asistente virtual web o chatbot conversacional
+              integrado en el espacio laboral de la intranet municipal, que
+              responde consultas sobre normativa, instrucciones y convenio a
+              partir de la documentación cargada. Incluye integración con los
+              sistemas municipales, ciberseguridad, ENS, accesibilidad,
+              formación y plan de retorno del servicio cloud.
+            </p>
+            <span class="src"
+              >PCAP p.4 (quadre, ap. A); PCAP p.14 (guion de oferta
+              técnica)</span
+            >
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    28.181,76 € (duración inicial). Precios máximos por
+                    concepto: digitalización 18.798,50 €; chatbot 3.759,70 €;
+                    soporte y nube 5.623,56 €<span class="src"
+                      >PCAP p.5 (ap. B2); p.13 (ap. H)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    34.099,93 € (27.295,42 € por el suministro en los primeros 6
+                    meses: 22.746,19 € digitalización y 4.549,24 € chatbot; más
+                    6.804,51 € por 1 año de soporte y nube)<span class="src"
+                      >PCAP p.5 (ap. B3)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    33.818,11 € (28.181,76 € + modificaciones del 20 %: 5.636,35
+                    €)<span class="src">PCAP p.5 (ap. B2)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    1 año y 6 meses desde el día siguiente a la formalización: 6
+                    meses de suministro e implantación (5 la digitalización y 1
+                    el chatbot) y 1 año de soporte y mantenimiento en la
+                    nube<span class="src">PCAP p.9 (ap. D); p.5 (ap. B3)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>
+                    No consta prórroga (el VEC solo suma la duración inicial y
+                    las modificaciones)<span class="src"
+                      >PCAP p.5 (ap. B2)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    La implantación de cada sistema se factura tras el acta de
+                    recepción conforme. El soporte y mantenimiento en la nube se
+                    factura trimestralmente por servicios prestados. Factura
+                    electrónica; pago en los plazos del art. 198 LCSP<span
+                      class="src"
+                      >PPT p.35 (ap. 18); PCAP p.40 (cl. 27.2)</span
+                    >
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      1. Precio del sistema de digitalización y clasificación
+                      con IA (máx. 18.798,50 € sin IVA)
+                    </td>
+                    <td class="num">67</td>
+                    <td>
+                      Pi = Pmax × (IMax − Ov) / (IMax − Om), con dos
+                      decimales<span class="src">PCAP p.13 (ap. H)</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      2. Precio del asistente virtual / chatbot (máx. 3.759,70 €
+                      sin IVA)
+                    </td>
+                    <td class="num">13</td>
+                    <td>
+                      Igual fórmula<span class="src">PCAP p.13 (ap. H)</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      3. Precio del soporte, mantenimiento y nube (máx. 5.623,56
+                      € sin IVA)
+                    </td>
+                    <td class="num">20</td>
+                    <td>
+                      Igual fórmula<span class="src">PCAP p.13 (ap. H)</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> Pi = Pmax × (IMax − Ov) / (IMax − Om):
+              lineal sobre la baja; sin baja = 0 puntos. IMax = importe máximo
+              de licitación del concepto, Om = importe más bajo ofertado, Ov =
+              oferta valorada (sin IVA)<span class="src"
+                >PCAP p.13 (ap. H)</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Se mira el precio global (suma de
+              los tres precios). Con 1 licitador: más de 25 puntos porcentuales
+              por debajo del PBL. Con 2: más de 20 puntos por debajo de la otra.
+              Con 3: más de 10 puntos por debajo de la media aritmética,
+              excluyendo para la media las que superen en más de 10 puntos esa
+              media; si quedan menos de 3, se usan las 3 más bajas<span
+                class="src"
+                >PCAP p.15 (ap. I)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 09/12/2026 23:59<span class="src"
+                >XML PLACSP. El PCAP fija 10 días hábiles desde el día siguiente
+                a la publicación en el perfil (p.18, ap. U)</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Electrónica (sobre único) por la
+              Plataforma de Serveis de Contractació Pública de Catalunya, con
+              alta en &#x27;Perfil de licitador&#x27; y certificado digital<span
+                class="src"
+                >PCAP p.23-24 (cl. 8); p.18 (ap. U)</span
+              >
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>
+              Contrato con IA explícita (clasificación documental y chatbot)
+            </li>
+            <li>
+              La oferta técnica es obligatoria y su guion es excluyente aunque
+              no puntúe (PCAP p.14)
+            </li>
+          </ul>
+        </details>
+      </section>
+      <section class="card" id="f5">
+        <h2 style="margin-top: 0; border: 0">
+          5. 2026-065 — Contrato mixto de suministro en modalidad SAAS de la
+          aplicación de gestión de recursos humanos y nóminas A3NNUVA y servicio
+          de mantenimiento
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Gerencia Calviá 2000</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=OBl0NRQx0YEmMOlAXxDEjw%3D%3D"
+              target="_blank"
+              rel="noopener"
+              >https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=OBl0NRQx0YEmMOlAXxDEjw%3D%3D</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed perfiles</dd>
+          <dt>Procedimiento</dt>
+          <dd>Abierto simplificado (XML proc=9), no armonizado (PCAP p.1)</dd>
+          <dt>CPV</dt>
+          <dd>48450000, 48900000, 48000000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Contrato mixto de suministro en SaaS de A3INNUVA Laboral-Nóminas
+              (hasta 800 trabajadores) con módulo de formación y módulo
+              WebServices, para 8 usuarios concurrentes. Incluye análisis
+              funcional, configuración, puesta en marcha y migración completa de
+              datos desde A3EQUIPO. Además, mantenimiento anual con
+              actualizaciones (incluidos cambios legales), atención al usuario,
+              soporte de incidencias (L-V 9:00-16:00 como mínimo) y formación.
+              Se exige ser Partner Gold de Wolters Kluwer, con ISO 9001, 14001 y
+              27001 y ENS nivel medio.
+            </p>
+            <span class="src"
+              >PPT p.1-2 (ap. 1, 3.1-3.3); PCAP p.1 (cuadro de
+              características)</span
+            >
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    60.450,00 € (precios máximos unitarios según el modelo de
+                    oferta)<span class="src">PCAP p.2 (cuadro, ap. A)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    73.144,50 € (IVA 12.694,50 €)<span class="src"
+                      >PCAP p.2 (cuadro, ap. A)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    60.450,00 € (contrato inicial de 3 años). Anualidades: 2027
+                    22.150 €; 2028 19.150 €; 2029 19.150 € (sin IVA)<span
+                      class="src"
+                      >PCAP p.3 (ap. A.5 y B.1)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    3 años desde la formalización<span class="src"
+                      >PCAP p.3 (ap. D)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>
+                    No se admite prórroga<span class="src"
+                      >PCAP p.4 (ap. D)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Factura mensual al registro de Calvià 2000
+                    (facturas@calvia2000.es) en los 30 días siguientes a la
+                    entrega. Calvià 2000 aprueba los documentos de conformidad
+                    en 30 días y paga en los 30 días siguientes a esa
+                    aprobación<span class="src">PCAP p.8 (ap. O)</span>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Valoración económica (precio)</td>
+                    <td class="num">80</td>
+                    <td>
+                      (OfM / OfP) × PUN; OfM = oferta menor válida, OfP = oferta
+                      del licitador, PUN = 80<span class="src"
+                        >PCAP p.12 (cuadro de criterios, B.1)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Juicio de valor: demostración práctica grabada sobre
+                      A3INNUVA con datos ficticios
+                    </td>
+                    <td class="num">20</td>
+                    <td>
+                      Suma de los subcriterios 2.1-2.5, cada uno valorado con
+                      una escala por niveles (p. ej. Excelente = 100 % de los
+                      puntos)<span class="src">PCAP p.12-14 (B.2)</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      &nbsp;&nbsp;&nbsp;↳ 2.1 Conocimiento funcional de la
+                      aplicación
+                    </td>
+                    <td class="num">4</td>
+                    <td>
+                      Juicio de valor, escala por niveles<span class="src"
+                        >PCAP p.12</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      &nbsp;&nbsp;&nbsp;↳ 2.2 Diagnóstico y resolución de
+                      incidencias
+                    </td>
+                    <td class="num">5</td>
+                    <td>
+                      Juicio de valor, escala por niveles<span class="src"
+                        >PCAP p.13</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      &nbsp;&nbsp;&nbsp;↳ 2.3 Conocimiento de la normativa
+                      laboral, fiscal y de Seguridad Social aplicada a nóminas
+                    </td>
+                    <td class="num">3</td>
+                    <td>
+                      Juicio de valor, escala por niveles<span class="src"
+                        >PCAP p.13</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      &nbsp;&nbsp;&nbsp;↳ 2.4 Organización del soporte,
+                      priorización y escalado de incidencias
+                    </td>
+                    <td class="num">5</td>
+                    <td>
+                      Juicio de valor, escala por niveles<span class="src"
+                        >PCAP p.13</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      &nbsp;&nbsp;&nbsp;↳ 2.5 Comunicación y atención al usuario
+                    </td>
+                    <td class="num">3</td>
+                    <td>
+                      Juicio de valor, escala por niveles<span class="src"
+                        >PCAP p.14</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> P = (OfM / OfP) × 80 (proporcional
+              inversa a la oferta más baja válida)<span class="src"
+                >PCAP p.12</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> &#x27;Los indicados
+              reglamentariamente&#x27; (no se fijan parámetros propios; remite
+              al art. 85 RGLCAP / art. 149 LCSP)<span class="src"
+                >PCAP p.7 (ap. K)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 09/12/2026 23:59<span class="src"
+                >XML PLACSP; el PCAP fija 15 días naturales desde el día
+                siguiente a la publicación en el perfil (p.6), lo que cuadra con
+                el 09/12</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Licitación electrónica a través de la
+              Plataforma de Contratación del Sector Público<span class="src"
+                >PCAP p.6 y p.7</span
+              >
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>
+              Sin umbral mínimo de puntuación técnica (PCAP p.15-16, ap. D,
+              vacío)
+            </li>
+            <li>
+              Los criterios de desempate remiten a las cláusulas generales de
+              Calvià 2000 publicadas en su perfil (PCAP p.16)
+            </li>
+          </ul>
+        </details>
+      </section>
+      <section class="card" id="f6">
+        <h2 style="margin-top: 0; border: 0">
+          6. 2026CONTRA000112 — La adquisición de tres licencias de Autodesk
+          Architecture, Engineering and Construcction Collection, para el
+          departamento de Urbanismo del Ayuntamiento de Antequera, con una
+          vigencia de tres años, así como el servicio de soporte técnico
+          necesario para su instalación y mantenimiento durante dicho periodo.
+        </h2>
+        <div class="alert">
+          ⚠️ ERRATA entre documentos: el PCAP (p.1 y p.4) habla de suscripciones
+          por tres años y el PPT (p.3) de &#x27;tres suscripciones por tres
+          meses&#x27;. La duración del contrato es de 36 meses (PCAP p.5, cl. 7)
+        </div>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>
+            Teniente de Alcalde de Contratación del Ayuntamiento de Antequera
+          </dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=Qyvu%2BZ7rojcaF6cS8TCh%2FA%3D%3D"
+              target="_blank"
+              rel="noopener"
+              >https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=Qyvu%2BZ7rojcaF6cS8TCh%2FA%3D%3D</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed perfiles</dd>
+          <dt>Procedimiento</dt>
+          <dd>Abierto simplificado, tramitación anticipada (PCAP p.3)</dd>
+          <dt>CPV</dt>
+          <dd>48321000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Contrato mixto de suministro y servicios: suscripción por tres
+              años de 3 licencias de Autodesk Architecture, Engineering and
+              Construction Collection para el Departamento de Urbanismo
+              (implantación de la metodología BIM), más el servicio de
+              instalación y soporte técnico durante ese periodo. El soporte
+              incluye resolución de incidencias por teléfono, chat, correo o
+              escritorio remoto y acceso a la base de conocimiento del
+              proveedor.
+            </p>
+            <span class="src">PCAP p.1 (cl. 1.1) y p.4 (cl. 4)</span>
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    33.600,00 € (30.000 € licencias + 3.600 € instalación y
+                    soporte)<span class="src">PCAP p.4 (cl. 4)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    40.656,00 € (IVA 21 %: 7.056,00 €)<span class="src"
+                      >PCAP p.4 (cl. 4)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>33.600,00 €<span class="src">PCAP p.5 (cl. 4)</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    36 meses desde la formalización (el PCAP indica inicio de
+                    vigencia el 1/02/2027; tramitación anticipada)<span
+                      class="src"
+                      >PCAP p.5 (cl. 7) y p.3 (cl. 2)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>
+                    Sin posibilidad de prórroga<span class="src"
+                      >PCAP p.5 (cl. 7)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Suministros: pago previa factura conformada y acta de
+                    recepción cuando proceda. Soporte y mantenimiento anual: se
+                    abona al término de cada periodo. Factura electrónica
+                    (FACe), DIR3: OC LA0002816 / OG LA0002220 / UT
+                    LA0002220<span class="src">PCAP p.20-21 (cl. 21.1)</span>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      Precio (menor oferta económica sobre el presupuesto base)
+                    </td>
+                    <td class="num">100</td>
+                    <td>
+                      Pt = (Ofx / Oft) × Pmax; Ofx = oferta más baja, Oft =
+                      oferta valorada, Pmax = 100. Dos decimales<span
+                        class="src"
+                        >PCAP p.10-11 (cl. 10)</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> Pt = (Ofx / Oft) × 100 (proporcional
+              inversa a la oferta más baja)<span class="src"
+                >PCAP p.11 (cl. 10)</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Solo respecto al precio, con los
+              parámetros del art. 85 del RGLCAP. Plazo de justificación: 5 días
+              hábiles (art. 149.4 LCSP), con informe técnico posterior.<span
+                class="src"
+                >PCAP p.12 (cl. 12)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 09/12/2026 23:59<span class="src"
+                >XML PLACSP (TenderSubmissionDeadlinePeriod); el PCAP fija 15
+                días naturales desde el día siguiente a la publicación en el
+                perfil (24/11 → 09/12), lo que cuadra</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Solo electrónica, mediante la
+              Herramienta de Preparación y Presentación de Ofertas de la
+              Plataforma de Contratación del Sector Público<span class="src"
+                >PCAP p.8 (cl. 9.2)</span
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="card" id="f7">
+        <h2 style="margin-top: 0; border: 0">
+          7. 26/ANT/59252 — Suministro final de la licencia Signals ChemDraw
+          University Edition Medium 151 a 300 usuarios con cobertura de
+          servicios de mantenimiento y soporte, siendo necesaria para la
+          docencia en la Universidad de Sevilla.
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Rectorado de la Universidad de Sevilla</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=QbMA4HVOSVV9PLkba5eRog%3D%3D"
+              target="_blank"
+              rel="noopener"
+              >https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=QbMA4HVOSVV9PLkba5eRog%3D%3D</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed perfiles</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto simplificado con valor estimado &lt; 60.000 €, sin ROLECE
+            obligatorio (Anexos PCAP p.1, ap. 02)
+          </dd>
+          <dt>CPV</dt>
+          <dd>48000000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Suministro de la licencia Signals ChemDraw University Edition
+              Medium (151 a 300 usuarios) con mantenimiento y soporte durante un
+              año, para docencia en varios centros de la Universidad de Sevilla.
+              Es una renovación: la licencia actual estuvo vigente del
+              11/11/2025 al 10/11/2026. Incluye soporte técnico telefónico y
+              actualizaciones automáticas de versión durante la vigencia.
+            </p>
+            <span class="src">PPT p.1; Anexos PCAP p.1 (ap. 04)</span>
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    21.098,00 € (tanto alzado)<span class="src"
+                      >Anexos PCAP p.1 (ap. 06.a y 07)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    25.528,58 € (IVA 4.430,58 €). Para la anualidad 2027 se
+                    reservan 25.129,83 € = 21.098,00 € + 4.031,83 € de IVA no
+                    deducible (el pliego lo rotula &quot;IVA no deducible
+                    9%&quot;, pero 4.031,83 € es el 91 % del IVA: solo se deduce
+                    el 9 %)<span class="src"
+                      >Anexos PCAP p.1 (ap. 06 y 08)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    21.098,00 €<span class="src">Anexos PCAP p.1 (ap. 05)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    Entrega o puesta a disposición el 11/11/2026, o en la fecha
+                    de formalización si es posterior. Duración hasta el
+                    10/11/2027<span class="src">Anexos PCAP p.1 (ap. 12)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>
+                    No procede<span class="src">Anexos PCAP p.1 (ap. 13)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Facturación anual anticipada a partir del 1/01/2027, en
+                    FACe. Facturas a administracion-sic@us.es<span class="src"
+                      >Anexos PCAP p.1 (ap. 16, 19, 20)</span
+                    >
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Valoración económica del precio</td>
+                    <td class="num">100</td>
+                    <td>
+                      Puntos = Puntuación máxima × Oferta más baja / Oferta del
+                      licitador<span class="src"
+                        >Anexos PCAP p.5 (Anexo III.B)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Criterios de juicio de valor</td>
+                    <td class="num">0</td>
+                    <td>
+                      No proceden<span class="src"
+                        >Anexos PCAP p.5 (Anexo III.A)</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> P = 100 × Oferta más baja / Oferta del
+              licitador<span class="src">Anexos PCAP p.5 (Anexo III.B)</span>
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Se consideran, en principio,
+              desproporcionadas o anormales las ofertas que estén en los
+              supuestos del art. 85 del RD 1098/2001 (RGLCAP)<span class="src"
+                >Anexos PCAP p.5 (Anexo III.B)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 10/12/2026 18:00<span class="src"
+                >XML PLACSP (TenderSubmissionDeadlinePeriod). No consta en los
+                pliegos una fecha concreta</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Licitación electrónica: archivo único
+              presentado con la Herramienta de Preparación y Presentación de
+              Ofertas de la Plataforma de Contratación del Sector Público<span
+                class="src"
+                >Anexos PCAP p.4</span
+              >
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>
+              Hay un documento adicional &#x27;Autorización Admón. Reajuste
+              Anualidades&#x27;. La fecha de inicio (11/11/2026) es anterior a
+              la publicación, así que en la práctica regirá la fecha de
+              formalización
+            </li>
+          </ul>
+        </details>
+      </section>
+      <section class="card" id="f8">
+        <h2 style="margin-top: 0; border: 0">
+          8. 2026000129/SERV/HAC — Servicio de mantenimiento del sistema de
+          control de presencia y de las tabletas de firma electrónica biométrica
+        </h2>
+        <div class="alert">
+          ⚠️ FÓRMULA DE PRECIO aparentemente invertida, verificada como imagen
+          en PCAP p.8: el pliego dice literalmente Pi = Pmax (Ofx/Ofi)
+        </div>
+        <div class="alert">
+          ⚠️ Errata de importe en el texto: 30.942,00 frente a 30.492,00 en la
+          tabla
+        </div>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>
+            Concejalía Delegada de Modernización Administrativa y Digitalización
+            del Ayuntamiento de Burgos
+          </dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D"
+              target="_blank"
+              rel="noopener"
+              >https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=O9%2BDVW%2BvRuY4NavIWzMcHA%3D%3D</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed perfiles</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto simplificado abreviado (art. 159.6 LCSP), no SARA (PCAP p.6,
+            ap. 8)
+          </dd>
+          <dt>CPV</dt>
+          <dd>72500000, 72267000, 72200000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Servicio de mantenimiento, soporte técnico y actualización de dos
+              sistemas del Ayuntamiento de Burgos, en 2 lotes. Lote 1: firma
+              electrónica biométrica VIDsigner (Validated ID), CPV
+              72500000/72200000. Lote 2: aplicación de control de presencia
+              Evalos 8 (Primion-Digitek) y sus tabletas de fichaje, CPV
+              72267000. El alcance detallado está en el PPT.
+            </p>
+            <span class="src">PCAP p.3 (ap. 1, lotes)</span>
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    25.200,00 € por 3 años (8.400 €/año). Lote 1: 3.975 €/año
+                    (11.925 € en 3 años). Lote 2: 4.425 €/año (13.275 € en 3
+                    años)<span class="src">PCAP p.4 (ap. 3.A)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    30.492,00 € (IVA 5.292 €). Lote 1: 14.429,25 €; Lote 2:
+                    16.062,75 €. El texto dice &#x27;30.942,00&#x27; pero la
+                    tabla dice 30.492,00 (errata del pliego)<span class="src"
+                      >PCAP p.4 (ap. 3.A)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    42.000,00 € (25.200 € + prórrogas 16.800 €)<span class="src"
+                      >PCAP p.4 (ap. 3.B)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    3 años en ambos lotes, desde la fecha que fije la
+                    adjudicación<span class="src">PCAP p.5 (ap. 5)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>
+                    Prórroga anual hasta un máximo de 2 años (art. 29.2 LCSP),
+                    en ambos lotes<span class="src">PCAP p.5 (ap. 5)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Abonos mensuales según las prestaciones realizadas, con
+                    factura conformada. DIR3: OC GE0003029 / OG GE0003030 / UT
+                    GE0003042<span class="src">PCAP p.15 (ap. 20)</span>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      Proposición económica (precio por anualidad), en cada lote
+                    </td>
+                    <td class="num">100</td>
+                    <td>
+                      Pi = Pmax × (Ofx / Ofi), literal del pliego (ver aviso en
+                      la fórmula); Pmax = 100; Ofx = mayor % de baja no
+                      temeraria; Ofi = % de baja de la oferta<span class="src"
+                        >PCAP p.8 (ap. 11)</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> LITERAL DEL PLIEGO: Pi = Pmax
+              (Ofx/Ofi); Pmax = 100, Ofx = mayor % de baja que no incurra en
+              temeridad, Ofi = % de baja de la oferta valorada. ⚠️ Tal como está
+              escrita, cuanto MENOR es la baja, MÁS puntos (con baja 0 sería
+              infinito). Parece que Ofx/Ofi están invertidas (lo lógico sería
+              Ofi/Ofx). Conviene pedir una aclaración al órgano de
+              contratación<span class="src"
+                >PCAP p.8 (ap. 11); revisado como imagen
+                (pliegos/_img/burgos_p8.png): el texto del PDF coincide, no es
+                un error de extracción</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Criterios objetivos del art. 85
+              RGLCAP (RD 1098/2001); procedimiento del art. 149.4 LCSP<span
+                class="src"
+                >PCAP p.9 (ap. 11)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 10/12/2026 23:59<span class="src"
+                >XML PLACSP. El PCAP fija las 23:59 del 10.º día hábil desde el
+                siguiente a la publicación en la PLACSP (p.9, ap. 12)</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Solo electrónica por la PLACSP con la
+              Herramienta de Preparación y Presentación de Ofertas. Hay que
+              estar inscrito en ROLECE o haber pedido la inscripción<span
+                class="src"
+                >PCAP p.7 (ap. 9) y p.9 (ap. 12)</span
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="card" id="f9">
+        <h2 style="margin-top: 0; border: 0">
+          9. 310/26 — Suministro de Licencias DocuWare y bolsa de horas para
+          actuaciones técnicas de la plataforma.
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Junta de Gobierno del Ayuntamiento de Santander</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=3eYPthX%2B0J4ZDGvgaZEVxQ%3D%3D"
+              target="_blank"
+              rel="noopener"
+              >https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=3eYPthX%2B0J4ZDGvgaZEVxQ%3D%3D</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed perfiles</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto súper-simplificado, art. 159.6 LCSP (Cuadro de
+            características p.5, ap. 9)
+          </dd>
+          <dt>CPV</dt>
+          <dd>48218000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Suministro (renovación, actualización y derechos de uso) de
+              licencias DocuWare para dar continuidad a la plataforma de gestión
+              documental on-premise ya implantada: archivado, captura con
+              Desktop Apps, procesamiento automático, Autoindex, usuarios y
+              accesos, y auditoría. Como prestación accesoria incluye una bolsa
+              de 50 horas de consultoría técnica para actualización, adaptación
+              o migración de la plataforma. Periodo: 01/01/2027-31/12/2029.
+            </p>
+            <span class="src"
+              >PPT p.1 (ap. 1-3); Cuadro de características p.1 (ap. 1)</span
+            >
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    23.170,00 € (licencias 2027 5.600 €, 2028 5.720 € y 2029
+                    5.850 €; bolsa de 50 horas 6.000 €)<span class="src"
+                      >Cuadro de características p.4 (ap. 5)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    28.035,70 €<span class="src"
+                      >Cuadro de características p.4 (ap. 5)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    23.170,00 €<span class="src"
+                      >Cuadro de características p.4 (ap. 5)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    36 meses desde que el adjudicatario acepta la resolución de
+                    adjudicación. El PPT indica 01/01/2027-31/12/2029.
+                    Tramitación anticipada<span class="src"
+                      >Cuadro de características p.5 (ap. 7) y p.4 (ap. 6); PPT
+                      p.1</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>
+                    No consta prórroga (&#x27;Ampliación de plazo: no
+                    procede&#x27;)<span class="src"
+                      >Cuadro de características p.5 (ap. 7)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Una factura por cada año de licencia más las horas técnicas
+                    que se usen, justificadas. Por FACe y conformada por el
+                    responsable del servicio. DIR3: L01390759 (oficina contable,
+                    órgano gestor y unidad tramitadora)<span class="src"
+                      >Cuadro de características p.14 (ap. 29)</span
+                    >
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Precio</td>
+                    <td class="num">75</td>
+                    <td>
+                      P = 75 × (PL − Pov) / (PL − Pob); PL = precio de
+                      licitación, Pov = oferta valorada, Pob = oferta más
+                      baja<span class="src"
+                        >Cuadro de características p.8-9</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Experiencia en DocuWare (total)</td>
+                    <td class="num">25</td>
+                    <td>
+                      Suma de los tres apartados siguientes<span class="src"
+                        >Cuadro de características p.9-10</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>&nbsp;&nbsp;&nbsp;↳ Años como Partner acreditado</td>
+                    <td class="num">10</td>
+                    <td>
+                      &gt;5 años: 2; &gt;10: 5; &gt;15: 8; &gt;20: 10<span
+                        class="src"
+                        >Cuadro de características p.9</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      &nbsp;&nbsp;&nbsp;↳ Entornos on-premise de complejidad
+                      equivalente
+                    </td>
+                    <td class="num">10</td>
+                    <td>
+                      1-2: 2; 3-4: 4; 6-7: 8; 8 o más: 10 (el pliego no menciona
+                      5 entornos)<span class="src"
+                        >Cuadro de características p.9</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>&nbsp;&nbsp;&nbsp;↳ Técnicos certificados</td>
+                    <td class="num">5</td>
+                    <td>
+                      1: 1; 2: 3; 3: 4; 4 o más: 5<span class="src"
+                        >Cuadro de características p.10</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> P = 75 × (PL − Pov) / (PL − Pob):
+              lineal sobre la baja, con 75 puntos para la más baja y 0 si se
+              oferta al tipo<span class="src"
+                >Cuadro de características p.8-9</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Anormal o desproporcionada si es
+              inferior en más de 10 puntos porcentuales a la media aritmética de
+              las ofertas admitidas. Se tramita según el art. 149 LCSP<span
+                class="src"
+                >Cuadro de características p.11 (ap. 18)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 10/12/2026 23:59<span class="src"
+                >XML PLACSP. El cuadro fija 10 días hábiles desde la publicación
+                con fin a las 23:59 (p.6, ap. 10)</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Electrónica a través de la Plataforma de
+              Contratación del Sector Público. Consultas:
+              compras@santander.es<span class="src"
+                >Cuadro de características p.7 (ap. 15)</span
+              >
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>
+              La escala de entornos on-premise salta de &#x27;3 o 4&#x27; a
+              &#x27;6 o 7&#x27; (5 entornos no puntúa según el texto literal)
+            </li>
+            <li>Sin umbral mínimo técnico (p.10)</li>
+          </ul>
+        </details>
+      </section>
+      <section class="card" id="f10">
+        <h2 style="margin-top: 0; border: 0">
+          10. PcPG/2026/829652 — AMT-2027-0009: Contratación del suministro de
+          las suscripciones del software comercial para la textualización y el
+          dictado Invox en el Instituto de Medicina Legal de Galicia
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Axencia para a Modernización Tecnolóxica de Galicia (AMTEGA)</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://www.contratosdegalicia.gal/licitacion?N=829652"
+              target="_blank"
+              rel="noopener"
+              >https://www.contratosdegalicia.gal/licitacion?N=829652</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed agregadas</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto simplificado sumario (art. 159.6 LCSP), ordinaria con
+            tramitación anticipada, no SARA, sin lotes (PCAP p.1 y p.5)
+          </dd>
+          <dt>CPV</dt>
+          <dd>48000000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Suministro de las suscripciones del software comercial Invox
+              Medical de dictado por voz y textualización para el Instituto de
+              Medicina Legal de Galicia (IMELGA), durante 3 anualidades
+              (2027-2029). El software incluye transcripción automática de audio
+              a texto en tiempo real, generación asistida de informes
+              estructurados con IA, modelos lingüísticos por especialidad
+              médico-legal y transcripción de entrevistas con identificación de
+              interlocutores, también desde el móvil. Es la renovación de la
+              solución ya implantada en 2025 mediante contrato menor. Incluye
+              instalación, puesta en marcha y soporte técnico.
+            </p>
+            <span class="src"
+              >PPT p.3-4 (ap. 1); PCAP p.1 (ap. 1.1); PPT p.2 (índice)</span
+            >
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    24.000,00 € (licencia Invox Medical: 1 unidad × 8.000 €/año
+                    × 3 anualidades)<span class="src"
+                      >PCAP p.2 (ap. 2.1) y p.3 (ap. 2.5)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    29.040,00 € (IVA 5.040,00 €). Anualidades con IVA: 9.680 €
+                    en 2027, 2028 y 2029<span class="src"
+                      >PCAP p.2-3 (ap. 2.2-2.3) y p.4 (ap. 3)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    24.000,00 € (sin prórroga ni modificación)<span class="src"
+                      >PCAP p.3 (ap. 2.4)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    3 años desde la activación de las suscripciones (fecha del
+                    acta de recepción). Activación de la primera anualidad al
+                    terminar la suscripción vigente (01/05/2027), o en 48 h
+                    desde la aceptación de la adjudicación si ya hubiera
+                    vencido. Tramitación anticipada de gasto<span class="src"
+                      >PCAP p.7 (ap. 16.1); p.1</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>No<span class="src">PCAP p.1 y p.3 (ap. 2.4)</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    3 facturas, una por anualidad, cuando se confirme la
+                    activación anual del software. Datos de facturación
+                    electrónica en el Anexo V (AMTEGA, NIF Q1500382E)<span
+                      class="src"
+                      >PCAP p.9 (ap. 21.2); Anexos p.19 (Anexo V)</span
+                    >
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Precio (único criterio)</td>
+                    <td class="num">100</td>
+                    <td>
+                      1 oferta: 100 puntos. De 2 a 5 ofertas: Vi = 100 ×
+                      (Bi/Be)^(1/(8−n)). Más de 5: Vi = 100 × (Bi/Be)^(1/2). Bi
+                      = baja de la oferta, Be = baja de la más económica, n =
+                      n.º de ofertas admitidas<span class="src"
+                        >PCAP p.6 (ap. 8.1.2); fórmula en imagen, verificada
+                        visualmente</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> Vi = 100 × (Bi/Be)^(1/(8−n)) con 2-5
+              ofertas, o ^(1/2) con más de 5 (curva cóncava sobre la baja)<span
+                class="src"
+                >PCAP p.6 (imagen)</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Presunción de temeridad si la
+              baja (Bi) supera en 10 o más puntos porcentuales la &#x27;baja de
+              referencia&#x27; (Br). Br es la media de las bajas que están
+              dentro de la media ± una desviación típica (Bm−σ ≤ Bi ≤ Bm+σ); con
+              5 o menos ofertas admitidas Br = Bm (no se aplica la desviación
+              típica). Procedimiento del art. 149.4 LCSP<span class="src"
+                >PCAP p.8 (ap. 19.1); p.32 (cl. 7.3)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 11/12/2026 14:00<span class="src"
+                >XML PLACSP. El PCAP fija las 14:00 del día que indique la
+                publicación oficial en SILEX (p.7, ap. 13.1)</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Solo electrónica por el Sistema de
+              Licitación Electrónica de la Xunta de Galicia (SILEX):
+              www.conselleriadefacenda.es/silex<span class="src"
+                >PCAP p.7 (ap. 13.1 y 14.1)</span
+              >
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>
+              En el XML de PLACSP el campo &#x27;sin IVA&#x27; trae 29.040 €,
+              que es el importe CON IVA. El PCAP confirma 24.000 € sin IVA
+            </li>
+            <li>No se exige solvencia (PCAP p.5, ap. 7)</li>
+            <li>
+              No se ha revisado la &#x27;Corrección de errores de la Resolución
+              de aprobación&#x27; (no estaba entre los ficheros descargados)
+            </li>
+            <li>Incluye IA explícita (informes asistidos)</li>
+          </ul>
+        </details>
+      </section>
+      <section class="card" id="f11">
+        <h2 style="margin-top: 0; border: 0">
+          11. 300/2026/00590 — Contrato de suministro de una plataforma para la
+          gestión de clubs de lectura virtuales y las licencias de ebooks
+          necesarias para su desarrollo
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Área de Gobierno de Cultura, Turismo y Deporte</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=8B%2BBQLiuBxw3vLk2DU2Ddg%3D%3D"
+              target="_blank"
+              rel="noopener"
+              >https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=8B%2BBQLiuBxw3vLk2DU2Ddg%3D%3D</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed perfiles</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto simplificado sumario (art. 159.6 LCSP), sin lotes (PCAP
+            p.39, Anexo I ap. 10)
+          </dd>
+          <dt>CPV</dt>
+          <dd>30211300</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Arrendamiento de una plataforma de gestión de clubes de lectura
+              virtual para las bibliotecas municipales de Madrid. Incluye salas
+              de lectura, las licencias de libros electrónicos necesarias y el
+              mantenimiento. La plataforma debe aportar software, hardware y
+              comunicaciones para alojar y prestar ebooks, con acceso web por
+              URL con usuario y contraseña, anonimización de participantes,
+              disponibilidad 24x7 y compatibilidad con todos los navegadores.
+              También se exige asistencia técnica con tiempos máximos de
+              respuesta según la gravedad.
+            </p>
+            <span class="src"
+              >PPT p.1 (ap. 1-2.1); PCAP p.41 (referencia al ap. 3 del
+              PPT)</span
+            >
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    28.820,96 € (tanto alzado, presupuesto máximo
+                    determinado)<span class="src"
+                      >PCAP p.37 (Anexo I, ap. 5)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    34.873,36 € (IVA 21 %: 6.052,40 €). Anualidades con IVA:
+                    2027 17.436,68 €; 2028 17.436,68 €<span class="src"
+                      >PCAP p.37-38 (Anexo I, ap. 5)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    57.641,92 € (incluye la prórroga)<span class="src"
+                      >PCAP p.37 (Anexo I, ap. 4)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    24 meses desde la fecha que fije la notificación de
+                    adjudicación (inicio previsto el 1/12/2026)<span class="src"
+                      >PCAP p.39 (Anexo I, ap. 8)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>
+                    Hasta 24 meses. Duración máxima con prórroga: 4 años<span
+                      class="src"
+                      >PCAP p.39 (Anexo I, ap. 8)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Factura trimestral por 1/8 del importe adjudicado,
+                    electrónica por FACe si supera 5.000 €. Sin abonos a
+                    cuenta<span class="src">PCAP p.38-39 (Anexo I, ap. 7)</span>
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      1. Oferta económica (% de descuento sobre el PBL sin IVA)
+                    </td>
+                    <td class="num">35</td>
+                    <td>
+                      Y = M × X / K; M = 35, X = descuento de la oferta, K =
+                      mayor descuento admitido. 0 puntos sin descuento<span
+                        class="src"
+                        >PCAP p.40-41 (Anexo I, ap. 14); fórmula en imagen,
+                        verificada visualmente</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2.1 Plazo de respuesta a incidencias</td>
+                    <td class="num">20</td>
+                    <td>
+                      Gravedad alta (máx. PPT 3 h): &lt;1 h 12; 1-2 h 10; 2-3 h
+                      8. Media (máx. 24 h): &lt;8 h 6; 8-12 h 4; 12-24 h 3. Baja
+                      (máx. 72 h): &lt;24 h 2; 24-72 h 1. Se suman. 0 si no
+                      mejora el PPT<span class="src">PCAP p.41-42</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      2.2 Plazo de disponibilidad de ebooks (máx. PPT 24 h)
+                    </td>
+                    <td class="num">15</td>
+                    <td>
+                      &lt;8 h 15; 8-12 h 10; 12-16 h 5; 16-20 h 3; 20-24 h 1; 24
+                      h 0<span class="src">PCAP p.42</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2.3 Contenidos adicionales de la plataforma</td>
+                    <td class="num">30</td>
+                    <td>
+                      7,5 por cada uno: alojamiento audiovisual
+                      (mp3/mp4/AVI/MOV); sala de videoconferencia; programación
+                      de lecturas, actividades, chat y foros en las salas; foro
+                      general permanente<span class="src">PCAP p.42-43</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> Y = 35 × X / K (proporcional al
+              descuento respecto al mayor descuento)<span class="src"
+                >PCAP p.41 (imagen)</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Se mira la &#x27;baja
+              total&#x27;: la baja en precio más unas bajas equivalentes por los
+              criterios cuantificables (p. ej. incidencia alta &lt;1 h = +0,40
+              %; media &lt;8 h = +0,10 %; foro permanente = +0,10 %, etc.). Es
+              anormal si: con 1 licitador, baja total &gt; 25 puntos; con 2,
+              supera en 20 puntos a la otra; con 3 o más, excede en 10 puntos o
+              más la media aritmética de las bajas totales. Justificación en 5
+              días hábiles<span class="src"
+                >PCAP p.43-44 (Anexo I, ap. 15)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 11/12/2026 23:59<span class="src"
+                >XML PLACSP. No consta en el PCAP una fecha concreta</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Electrónica por la Plataforma de
+              Contratación del Sector Público (perfil del Ayuntamiento de
+              Madrid). Si se usa el envío en dos fases (huella/hash), el archivo
+              se remite al Registro del Área de Gobierno de Cultura, Turismo y
+              Deporte<span class="src"
+                >PCAP p.11 (cl. 18) y p.40 (Anexo I)</span
+              >
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>
+              Consultas hasta 8 días antes del fin del plazo (PCAP p.50, ap. 26)
+            </li>
+            <li>
+              La anualidad 2026 tiene 0 € a pesar del inicio previsto el
+              1/12/2026
+            </li>
+          </ul>
+        </details>
+      </section>
+      <section class="card" id="f12">
+        <h2 style="margin-top: 0; border: 0">
+          12. 2026/CO_SSUM/0046 — Renovación soporte y mantenimiento de 10
+          licencias perpetuas CA-PLEX
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>
+            Ayuntamiento de Vitoria-Gasteiz-Concejala Delegada del Departamento
+            de Modernización de la Administración
+          </dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766529/es_doc/index.html"
+              target="_blank"
+              rel="noopener"
+              >https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso766529/es_doc/index.html</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed agregadas</dd>
+          <dt>Procedimiento</dt>
+          <dd>Abierto supersimplificado (PCAP p.11)</dd>
+          <dt>CPV</dt>
+          <dd>48218000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Renovación del soporte y mantenimiento de 10 licencias perpetuas
+              CA Plex 7, propiedad del Ayuntamiento de Vitoria-Gasteiz (soporte
+              actual vigente hasta 12/2026), hasta el 31/12/2029. El
+              Ayuntamiento tiene aplicaciones desarrolladas en CA Plex 7.2.x que
+              necesitan seguir manteniéndose.
+            </p>
+            <span class="src">PPT p.2 (ap. 1-2)</span>
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    44.628,09 €<span class="src"
+                      >PCAP p.6 (carátula, punto 1)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    54.000,00 € (IVA 9.371,91 €). Anualidades con IVA: 2027
+                    18.000 €; 2028 18.000 €; 2029 18.000 € (total 54.000 €)<span
+                      class="src"
+                      >PCAP p.6</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    44.628,09 € (prórrogas 0 €; modificaciones 0 €). El total
+                    aparece escrito como 44.628,08 €<span class="src"
+                      >PCAP p.6</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    36 meses, del 01/01/2027 al 31/12/2029<span class="src"
+                      >PCAP p.6</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>No<span class="src">PCAP p.6</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Pago anual, sin abonos a cuenta<span class="src"
+                      >PCAP p.8 (carátula, régimen de abono del precio)</span
+                    >
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Oferta económica</td>
+                    <td class="num">75</td>
+                    <td>
+                      Puntuación = 75 × (Baja oferta / Baja máxima). Si la baja
+                      máxima de las ofertas admitidas es menor del 10 %, se toma
+                      10 %<span class="src">PCAP p.11 (carátula, punto 3)</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Mejora 2.1: experiencia por encima de 5 años</td>
+                    <td class="num">10</td>
+                    <td>
+                      2 puntos por año completo de experiencia que supere los 5
+                      años<span class="src">PCAP p.11</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Mejora 2.2: consultas fuera del soporte oficial</td>
+                    <td class="num">15</td>
+                    <td>
+                      0,5 puntos por cada consulta adicional ofrecida durante la
+                      ejecución (máx. 30 consultas)<span class="src"
+                        >PCAP p.11</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> P = 75 × (Baja oferta / Baja máxima),
+              con una baja máxima mínima del 10 %<span class="src"
+                >PCAP p.11</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Criterios del art. 85 RGLCAP. Si
+              hay empresas del mismo grupo se toma solo la más baja. Se rechazan
+              las que incumplan las obligaciones de subcontratación,
+              medioambientales, sociales o laborales (art. 149.4 LCSP).
+              Justificación en 5 días hábiles como máximo<span class="src"
+                >PCAP p.13 (carátula, punto 5) y p.28</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 16/12/2026 14:00<span class="src"
+                >XML PLACSP. El PCAP remite a la fecha y hora del anuncio</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Solo electrónica por la Plataforma de
+              contratación de Euskadi
+              (https://www.contratacion.euskadi.eus)<span class="src"
+                >PCAP p.19 (cl. 9.1)</span
+              >
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>
+              Pliego bilingüe (euskera/castellano), con mucho texto de firma por
+              página
+            </li>
+          </ul>
+        </details>
+      </section>
+      <section class="card" id="f13">
+        <h2 style="margin-top: 0; border: 0">
+          13. 006_26001719 — Les prestacions consisteixen en el servei d’oficina
+          tècnica especialitzada per donar suport a la planificació, coordinació
+          i seguiment dels projectes web impulsats per l’Institut de Cultura de
+          Barcelona (ICUB), així com per aportar capacitat d’anàlisi i suport
+          tècnic en la definició de solucions tecnològiques en l’àmbit digital.
+        </h2>
+        <dl class="meta">
+          <dt>Órgano</dt>
+          <dd>Institut de Cultura de Barcelona</dd>
+          <dt>Enlace</dt>
+          <dd>
+            <a
+              href="https://contractaciopublica.cat/ca/detall-publicacio/11d02b68-ffda-455e-9986-2ff66b62ef0f/300946888"
+              target="_blank"
+              rel="noopener"
+              >https://contractaciopublica.cat/ca/detall-publicacio/11d02b68-ffda-455e-9986-2ff66b62ef0f/300946888</a
+            >
+          </dd>
+          <dt>Publicación</dt>
+          <dd>24/11/2026 (DOC_CN en perfil) · feed agregadas</dd>
+          <dt>Procedimiento</dt>
+          <dd>
+            Abierto (art. 156 LCSP), ordinario, con anuncio en el DOUE (PCAP
+            p.7)
+          </dd>
+          <dt>CPV</dt>
+          <dd>72220000</dd>
+        </dl>
+        <div class="blocks">
+          <div class="block full">
+            <h3>1 · Qué piden</h3>
+            <p style="margin: 0">
+              Servicio de oficina técnica especializada para planificar,
+              coordinar y hacer seguimiento de los proyectos web, aplicaciones y
+              otros servicios digitales para la ciudadanía del Institut de
+              Cultura de Barcelona (ICUB). También da apoyo técnico en el
+              análisis, definición y validación de soluciones tecnológicas.
+              Incluye la coordinación global de los proyectos web, mecanismos de
+              seguimiento y control, y coordinación con los equipos internos y
+              los servicios municipales. Se retribuye por precios unitarios por
+              hora (ingeniero sénior/coordinador y junior).
+            </p>
+            <span class="src"
+              >PCAP p.1 (carátula) y p.3 (cl. 1.1.1); p.4 (cl. 2.1.2)</span
+            >
+          </div>
+          <div class="block full">
+            <h3>2 · Cuánto pagan</h3>
+            <div class="tbl">
+              <table>
+                <tr>
+                  <th scope="row">Sin IVA</th>
+                  <td>
+                    57.953,80 € (por precios unitarios máximos:
+                    sénior/coordinador 66,44 €/h; junior 27,18 €/h)<span
+                      class="src"
+                      >PCAP p.4 (cl. 2.1.1-2.1.2)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Con IVA</th>
+                  <td>
+                    70.124,10 € (IVA 12.170,30 €)<span class="src"
+                      >PCAP p.4 (cl. 2.1.1)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Valor estimado</th>
+                  <td>
+                    278.178,24 € (1 año inicial 57.953,80 € + 3 años de prórroga
+                    173.861,40 € + modificaciones del 20 % 46.363,04 €)<span
+                      class="src"
+                      >PCAP p.6 (cl. 2.2)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Duración</th>
+                  <td>
+                    1 año desde el 01/01/2027 o desde la fecha del acta de
+                    inicio si es posterior<span class="src"
+                      >PCAP p.7 (cl. 3.1)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prórrogas</th>
+                  <td>
+                    Hasta 3 años adicionales (obligatoria para la empresa si se
+                    avisa con 2 meses de antelación). Prórroga excepcional de
+                    hasta 9 meses por continuidad (art. 29.4)<span class="src"
+                      >PCAP p.7 (cl. 3.1-3.3)</span
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Forma de pago</th>
+                  <td>
+                    Factura electrónica mensual por las prestaciones ejecutadas
+                    en el mes, conformada en 10 días naturales como máximo<span
+                      class="src"
+                      >PCAP p.28 (cl. 17.4)</span
+                    >
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="block full">
+            <h3>3 · Baremo</h3>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Criterio</th>
+                    <th>Puntos</th>
+                    <th>Cómo se calcula</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      B1. Propuesta metodológica y organización del servicio
+                      (juicio de valor)
+                    </td>
+                    <td class="num">15</td>
+                    <td>
+                      Metodología 6 + organización 5 + adaptación al contexto
+                      ICUB 4. Escala: Excelente 100 %, Muy buena 80 %, Buena 60
+                      %, Aceptable 40 %, Insuficiente 0 %<span class="src"
+                        >PCAP p.18-19 (cl. 10.3.1)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      B2. Coordinación y gobernanza del servicio (juicio de
+                      valor)
+                    </td>
+                    <td class="num">15</td>
+                    <td>
+                      Gobernanza 5 + coordinación entre agentes 5 + dependencias
+                      entre proyectos 5. Misma escala<span class="src"
+                        >PCAP p.19 (cl. 10.3.2)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      B3. Propuesta técnica en definición de soluciones
+                      digitales (juicio de valor)
+                    </td>
+                    <td class="num">15</td>
+                    <td>
+                      Análisis de necesidades 5 + criterios técnicos 6 +
+                      integración en el ecosistema 4. Misma escala<span
+                        class="src"
+                        >PCAP p.19-20 (cl. 10.3.3)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>C1. Oferta económica (precios unitarios)</td>
+                    <td class="num">25</td>
+                    <td>
+                      Sénior/coordinador 15 y junior 10. Para cada precio:
+                      ((Pmáx − Pofertado) / (Pmáx − mejor precio)) × puntos máx.
+                      El mejor precio admisible (no anormal) se lleva el
+                      máximo<span class="src"
+                        >PCAP p.21 (cl. 10.4.1); fórmula en imagen, verificada
+                        visualmente</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>C2. Mejoras en el seguimiento de proyectos</td>
+                    <td class="num">10</td>
+                    <td>
+                      Sistema avanzado de KPI o cuadros de mando 5;
+                      monitorización automatizada o dashboards integrados 5<span
+                        class="src"
+                        >PCAP p.21 (cl. 10.4.2)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>C3. Periodicidad y detalle del reporting</td>
+                    <td class="num">10</td>
+                    <td>
+                      Informe quincenal adicional 3, o semanal adicional 5;
+                      informes ejecutivos con riesgos, desviaciones y medidas
+                      correctoras 5<span class="src"
+                        >PCAP p.22 (cl. 10.4.3)</span
+                      >
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>C4. Gestión de riesgos e incidencias</td>
+                    <td class="num">10</td>
+                    <td>
+                      Clasificación y priorización estructurada 3;
+                      procedimientos documentados de respuesta y escalado 3;
+                      registro y trazabilidad integrados en herramientas
+                      corporativas 4<span class="src"
+                        >PCAP p.22 (cl. 10.4.4)</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>Fórmula del precio:</b> Para cada precio unitario: Puntos =
+              ((Pmáx − Pofertado) / (Pmáx − mejor precio)) × puntos máx (lineal
+              sobre la baja; fórmula de la Instrucción municipal del
+              Ayuntamiento de Barcelona)<span class="src"
+                >PCAP p.21 (imagen)</span
+              >
+            </p>
+            <p style="margin-bottom: 0">
+              <b>Baja temeraria / anormal:</b> Presuntamente anormal si queda un
+              10 % por debajo de la media aritmética de las ofertas o, con un
+              único licitador, si baja más de un 20 % respecto al presupuesto
+              neto. Se rechaza si incumple obligaciones de subcontratación,
+              ambientales, sociales o laborales (art. 149.4 LCSP)<span
+                class="src"
+                >PCAP p.23 (cl. 10.6-10.7)</span
+              >
+            </p>
+          </div>
+          <div class="block full">
+            <h3>4 · Cierre</h3>
+            <p style="margin: 0 0 6px">
+              <b>Fecha y hora límite:</b> 28/12/2026 12:00<span class="src"
+                >XML PLACSP. El PCAP fija las 12:00 del último día; la fecha
+                está en el anuncio y, si hay discrepancia, prevalece el DOUE
+                (p.7 cl. 6 y p.14 cl. 9.7)</span
+              >
+            </p>
+            <p style="margin: 0">
+              <b>Dónde se presenta:</b> Solo por el Portal de contractació
+              electrònica del Ajuntament de Barcelona
+              (https://seuelectronica.ajuntament.barcelona.cat/licitacioelectronica)<span
+                class="src"
+                >PCAP p.14 (cl. 9.8)</span
+              >
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Observaciones</summary>
+          <ul>
+            <li>
+              El valor estimado (278.178 €) supera mucho los 70.000 € por las
+              prórrogas; el presupuesto base sin IVA sí está por debajo
+            </li>
+            <li>Juicio de valor 45 % frente a 55 % automático</li>
+          </ul>
+        </details>
+      </section>
+      <h2>Dudosas <span class="badge b-warn">lista aparte</span></h2>
+      <div class="tbl card" style="padding: 0">
+        <table>
+          <thead>
+            <tr>
+              <th>Expediente</th>
+              <th>Órgano</th>
+              <th>Título</th>
+              <th>Total sin IVA (XML)</th>
+              <th>Motivo</th>
+              <th>Parte que encaja</th>
+              <th>Importe de esa parte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a
+                  href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=xpSApMdhJMvN3k3tjedSGw%3D%3D"
+                  target="_blank"
+                  rel="noopener"
+                  >LIC_000014/2026</a
+                >
+              </td>
+              <td>
+                Consejería Delegada de Servicios Informáticos Local de Menorca,
+                S.A.
+              </td>
+              <td>
+                Subministrament d´equipament informàtic i llicència d´Autocad
+                LT.
+              </td>
+              <td class="num">15.185,56 €</td>
+              <td>
+                PCAP p.2-3: 7 lotes, 6 de hardware; solo el lote 4 (licencia
+                AutoCAD LT, 1.500 € sin IVA) es software
+              </td>
+              <td>
+                Lote 4 — Licencia de software AutoCAD LT<span class="src"
+                  >PCAP p.2-3 (lotes e importes); XML lote 4</span
+                ><span class="src"
+                  >Los otros 6 lotes son hardware (portátiles, monitor, puntero,
+                  mochilas, punto de acceso WiFi). Total del expediente
+                  15.185,56 € sin IVA. Cierre 09/12/2026 23:59 (XML)</span
+                >
+              </td>
+              <td>Sin IVA: 1.500,00 €<br />Con IVA: 1.815,00 €</td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&amp;idEvl=emg7X5g3yjydkQsA7ROvsg%3D%3D"
+                  target="_blank"
+                  rel="noopener"
+                  >P4103400J-2026/000463-PCA</a
+                >
+              </td>
+              <td>Alcaldía del Ayuntamiento de Coria del Río</td>
+              <td>
+                Suministro, instalación, integración y puesta en servicio de las
+                soluciones de territorio inteligente, proactivo y saludable
+                (TIPS)- PLAN TIPS &quot;CORIA DEL RIO AVANZA&quot; PAI EDIL, en
+                cinco lotes, a adjudicar por procedimiento abierto sujeto a
+                regulación armonizada.
+              </td>
+              <td class="num">675.000,00 €</td>
+              <td>Total 675.000 € &gt; 70k con 5 lotes, alguno &lt; 70k</td>
+              <td>
+                Lote 5 (E) — Plataforma Municipal de Gestión Urbana (CPV
+                48000000 / 72263000: desarrollo e implantación de software de
+                plataforma)<span class="src"
+                  >PPT p.36 (ap. 5.5); XML lote 5</span
+                ><span class="src"
+                  >El lote que encaja SUPERA por sí solo los 70.000 €. El único
+                  lote por debajo (Lote 3, Redes, Comunicaciones e Información
+                  ciudadana, 68.471,13 €) es hardware o red (CPV 32/35), no
+                  software. Cierre 28/12/2026 23:59 (XML)</span
+                >
+              </td>
+              <td>Sin IVA: 96.038,57 €<br />Con IVA: 116.206,67 €</td>
+            </tr>
+            <tr>
+              <td>
+                <a
+                  href="https://www.contratacion.euskadi.eus/webkpe00-kpeperfi/es/contenidos/anuncio_contratacion/expjaso744343/es_doc/index.html"
+                  target="_blank"
+                  rel="noopener"
+                  >2026-02</a
+                >
+              </td>
+              <td>
+                Fundación Vitoria-Gasteiz Araba Mobility Lab-Director Gerente
+              </td>
+              <td>
+                Contratación del servicio integral de comunicación, difusión y
+                gestión del entorno digital de Mobility Lab Vitoria-Gasteiz,
+                incluyendo la comunicación y diseminación de los proyectos del
+                Programa del Espacio de Datos.
+              </td>
+              <td class="num">42.000,00 €</td>
+              <td>
+                PPT: servicio integral de comunicación; incluye mantenimiento y
+                evolución de la web corporativa (ap. 3.7), pero no es el objeto
+                principal
+              </td>
+              <td>
+                Apartado 3.7 del PPT — Desarrollo, gestión y evolución del
+                entorno web y digital (mantenimiento del CMS, nuevas páginas y
+                funcionalidades, UX)<span class="src"
+                  >PPT p.5-7 (ap. 3.7); XML PLACSP</span
+                ><span class="src"
+                  >El objeto principal es comunicación, prensa, redes sociales y
+                  diseño; la web es una parte. Cierre 09/12/2026 23:59
+                  (XML)</span
+                >
+              </td>
+              <td>
+                Sin IVA: No consta (sin desglose por partes; total del contrato
+                42.000,00 € sin IVA según el XML)<br />Con IVA: No consta
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Excluidas</h2>
+      <details class="card">
+        <summary>Excluidas en la revisión manual de temática (9)</summary>
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Expediente</th>
+                <th>Órgano</th>
+                <th>Título</th>
+                <th>Motivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026/5/S806 Fregenal de la Sierra</td>
+                <td>Alcaldia del Ayuntamiento de Fregenal de la Sierra</td>
+                <td>
+                  Licencia de uso común especial de la caseta municipal para
+                  fiesta de nochevieja 2026
+                </td>
+                <td>
+                  &#x27;Licencia&#x27; de uso de caseta municipal: no es
+                  software
+                </td>
+              </tr>
+              <tr>
+                <td>1216/2026</td>
+                <td>Alcaldía del Ayuntamiento de Torrenueva Costa</td>
+                <td>
+                  Licencia de uso común especial del dominio público para la
+                  instalación y explotación de la barra-bar de la Carpa
+                  Municipal de la Plaza de las Marismas (Navidad 2026-2027 y
+                  Carnaval 2027)
+                </td>
+                <td>
+                  &#x27;Licencia&#x27; de uso de dominio público: no es software
+                </td>
+              </tr>
+              <tr>
+                <td>5100078959 AM suministro equipos informáticos</td>
+                <td>Comité Central de Compras de Navantia S.A., S.M.E.</td>
+                <td>
+                  El objeto de la presente contratación, mediante Acuerdo Marco,
+                  es el suministro de equipos informáticos portátiles, con el
+                  fin de cubrir la necesidades de los alumnos para el adecuado
+                  seguimiento de las actividades formativas de los programas de
+                  adiestramiento impartidos por Navantia.
+                </td>
+                <td>
+                  Acuerdo marco de equipos informáticos (hardware), presupuesto
+                  0 en el XML
+                </td>
+              </tr>
+              <tr>
+                <td>S-04790-2026</td>
+                <td>
+                  Compras de la Corporación de Radio y Televisión Española S.A.
+                </td>
+                <td>
+                  Londres - Linea Internet Fibra y Firewall Protección de Red
+                </td>
+                <td>
+                  PPT: línea de fibra 150 Mbps + firewall para la corresponsalía
+                  de Londres. Telecomunicaciones, no software
+                </td>
+              </tr>
+              <tr>
+                <td>PR-2027-50</td>
+                <td>Departament de la Presidència</td>
+                <td>
+                  Servei de prestació de treballs tècnics de gestió documental
+                  especialitzat per anonimitzar dades personals i/o
+                  identificatives de documents (resolucions i comunicacions
+                  substitutives en matèria de dret d&#x27;accés) que s&#x27;han
+                  de publicar al Portal de la transparència de la Generalitat de
+                  Catalunya
+                </td>
+                <td>
+                  PPT: revisión y supervisión manual de la anonimización de
+                  resoluciones SAIP para el portal de transparencia. No es TIC
+                </td>
+              </tr>
+              <tr>
+                <td>34/2026</td>
+                <td>
+                  Gerència de la Fundació Institut Socioeducatiu s&#x27;Estel
+                </td>
+                <td>
+                  Suministro de material informático, equipamiento electrónico y
+                  electrodomésticos destinados a los centros gestionados por la
+                  Fundació Institut Socioeducatiu s´Estel.
+                </td>
+                <td>
+                  Material informático, electrónico y electrodomésticos
+                  (hardware)
+                </td>
+              </tr>
+              <tr>
+                <td>2026/EA15/00002788</td>
+                <td>
+                  Jefatura de la Sección Económico Administrativa 15 Agrupación
+                  del Cuartel General del Ejército del Aire
+                </td>
+                <td>
+                  EA0414 Asistencia técnica de apoyo logístico y distribución de
+                  material informático del ejército del aire y del espacio
+                </td>
+                <td>Logística y distribución de material informático</td>
+              </tr>
+              <tr>
+                <td>962/2026</td>
+                <td>Parlamento Vasco-Mesa del Parlamento Vasco</td>
+                <td>
+                  Servicios de mantenimiento de equipos y aplicaciones
+                  informáticas
+                </td>
+                <td>
+                  Excluida por temática (decisión del usuario 30/11):
+                  mantenimiento on-site de hardware (servidores Huawei,
+                  librerías de cintas IBM, centralita Mitel, HPE SimpliVity).
+                  PPT p.2-3
+                </td>
+              </tr>
+              <tr>
+                <td>1126.1026R</td>
+                <td>Presidencia de la Diputación Provincial de Cáceres</td>
+                <td>Suministro e instalación del sistema de megafonía.</td>
+                <td>
+                  Sistema de megafonía (hardware de audio) pese al CPV 48952000
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="card">
+        <summary>
+          Excluidas por republicación: primer DOC_CN anterior al 24/11 (8)
+        </summary>
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Expediente</th>
+                <th>Órgano</th>
+                <th>Título</th>
+                <th>Primera publicación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>33/2026</td>
+                <td>
+                  Aguas Municipales de Vitoria-Gasteiz, S.A.U. -Consejo de
+                  Administración
+                </td>
+                <td>
+                  Servicios de soporte y mantenimiento Forticare premium y otros
+                  servicios de suscripción para el hardware y software de los
+                  equipos de comunicaciones y seguridad Fortinet propiedad de
+                  AMVISA
+                </td>
+                <td>
+                  primera publicación 2026-11-11; DOC_CN re-emitido el 24/11
+                </td>
+              </tr>
+              <tr>
+                <td>1223/2026</td>
+                <td>Ayuntamiento de Galdakao-Alcalde</td>
+                <td>
+                  Contrato de asistencia técnica al departamento de informática
+                </td>
+                <td>
+                  primera publicación 2026-11-20; DOC_CN re-emitido el 24/11
+                </td>
+              </tr>
+              <tr>
+                <td>50/2026-8044F</td>
+                <td>Ayuntamiento de Leioa-Alcaldia</td>
+                <td>
+                  Suministro de la licencia del software para la realización y
+                  gestión de las copias de seguridad de los servidores
+                  municipales.
+                </td>
+                <td>
+                  primera publicación 2026-11-10; DOC_CN re-emitido el 24/11
+                </td>
+              </tr>
+              <tr>
+                <td>55027/2026</td>
+                <td>Concejalía Delegada del Ayuntamiento de Eivissa</td>
+                <td>
+                  Servicios mantenimiento, actualización y soporte de los
+                  sistemas EUROCOP y subsistemas de la policía local de Eivissa.
+                </td>
+                <td>
+                  primera publicación 2026-11-09; DOC_CN re-emitido el 24/11
+                </td>
+              </tr>
+              <tr>
+                <td>10/2026</td>
+                <td>DonostiaTIK-Gerente</td>
+                <td>
+                  Suministro para la suscripción anual de los productos software
+                  AUTODESK del Ayuntamiento de San Sebastián y demás entidades
+                  municipales
+                </td>
+                <td>
+                  primera publicación 2026-11-02; DOC_CN re-emitido el 24/11
+                </td>
+              </tr>
+              <tr>
+                <td>26/ANT/54046</td>
+                <td>Rectorado de la Universidad de Sevilla</td>
+                <td>
+                  Renovación de 15 Licencias Toad For Oracle Xpert Edition
+                </td>
+                <td>
+                  primera publicación 2026-11-13; DOC_CN re-emitido el 24/11
+                </td>
+              </tr>
+              <tr>
+                <td>CP00155/2026</td>
+                <td>
+                  Secretaría General de ASEPEYO. Mutua Colaboradora con la
+                  Seguridad Social, num. 151
+                </td>
+                <td>
+                  Servicio de publicación de ofertas de trabajo y búsqueda en
+                  base de datos de candidatos a través de portal de empleo para
+                  ASEPEYO
+                </td>
+                <td>
+                  primera publicación 2026-10-27; DOC_CN re-emitido el 24/11
+                </td>
+              </tr>
+              <tr>
+                <td>1952</td>
+                <td>
+                  Sociedad Pública de Gestión Ambiental, IHOBE, S.A.-Director
+                  general
+                </td>
+                <td>
+                  Servicio de mantenimiento, desarrollos evolutivos,
+                  actualizaciones y soporte y acompañamiento al usuario para
+                  Microsoft Dynamics 365 Business Central
+                </td>
+                <td>
+                  primera publicación 2026-11-02; DOC_CN re-emitido el 24/11
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+ "entry": "20997632",
+ "docs": {"PCAP": "FAC829652_1.pdf (Cláusulas administrativas, castellano)", "PPT": "FTC829652_1.pdf (Prescripciones técnicas, castellano)", "ANEXOS": "FO829652_3.pdf (Anexos PCAP, castellano; fichero OTRO_1)"},
+ "objeto": {"texto": "Suministro de las suscripciones del software comercial Invox Medical de dictado por voz y textualización para el Instituto de Medicina Legal de Galicia (IMELGA), durante 3 anualidades (2027-2029). El software incluye transcripción automática de audio a texto en tiempo real, generación asistida de informes estructurados con IA, modelos lingüísticos por especialidad médico-legal y transcripción de entrevistas con identificación de interlocutores, también desde el móvil. Es la renovación de la solución ya implantada en 2025 mediante contrato menor. Incluye instalación, puesta en marcha y soporte técnico.", "fuente": "PPT p.3-4 (ap. 1); PCAP p.1 (ap. 1.1); PPT p.2 (índice)"},
+ "precio": {
+  "sin_iva": "24.000,00 € (licencia Invox Medical: 1 unidad × 8.000 €/año × 3 anualidades)", "sin_iva_fuente": "PCAP p.2 (ap. 2.1) y p.3 (ap. 2.5)",
+  "con_iva": "29.040,00 € (IVA 5.040,00 €). Anualidades con IVA: 9.680 € en 2027, 2028 y 2029", "con_iva_fuente": "PCAP p.2-3 (ap. 2.2-2.3) y p.4 (ap. 3)",
+  "valor_estimado": "24.000,00 € (sin prórroga ni modificación)", "valor_estimado_fuente": "PCAP p.3 (ap. 2.4)",
+  "duracion": "3 años desde la activación de las suscripciones (fecha del acta de recepción). Activación de la primera anualidad al terminar la suscripción vigente (01/05/2027), o en 48 h desde la aceptación de la adjudicación si ya hubiera vencido. Tramitación anticipada de gasto", "duracion_fuente": "PCAP p.7 (ap. 16.1); p.1",
+  "prorrogas": "No", "prorrogas_fuente": "PCAP p.1 y p.3 (ap. 2.4)",
+  "forma_pago": "3 facturas, una por anualidad, cuando se confirme la activación anual del software. Datos de facturación electrónica en el Anexo V (AMTEGA, NIF Q1500382E)", "forma_pago_fuente": "PCAP p.9 (ap. 21.2); Anexos p.19 (Anexo V)"
+ },
+ "criterios": [
+  {"criterio": "Precio (único criterio)", "puntos": "100", "calculo": "1 oferta: 100 puntos. De 2 a 5 ofertas: Vi = 100 × (Bi/Be)^(1/(8−n)). Más de 5: Vi = 100 × (Bi/Be)^(1/2). Bi = baja de la oferta, Be = baja de la más económica, n = n.º de ofertas admitidas", "fuente": "PCAP p.6 (ap. 8.1.2); fórmula en imagen, verificada visualmente"}
+ ],
+ "formula_precio": {"texto": "Vi = 100 × (Bi/Be)^(1/(8−n)) con 2-5 ofertas, o ^(1/2) con más de 5 (curva cóncava sobre la baja)", "fuente": "PCAP p.6 (imagen)"},
+ "baja_temeraria": {"texto": "Presunción de temeridad si la baja (Bi) supera en 10 o más puntos porcentuales la 'baja de referencia' (Br). Br es la media de las bajas que están dentro de la media ± una desviación típica (Bm−σ ≤ Bi ≤ Bm+σ); con 5 o menos ofertas admitidas Br = Bm (no se aplica la desviación típica). Procedimiento del art. 149.4 LCSP", "fuente": "PCAP p.8 (ap. 19.1); p.32 (cl. 7.3)"},
+ "cierre": {"fecha_hora": "11/12/2026 14:00", "fecha_fuente": "XML PLACSP. El PCAP fija las 14:00 del día que indique la publicación oficial en SILEX (p.7, ap. 13.1)", "lugar": "Solo electrónica por el Sistema de Licitación Electrónica de la Xunta de Galicia (SILEX): www.conselleriadefacenda.es/silex", "lugar_fuente": "PCAP p.7 (ap. 13.1 y 14.1)"},
+ "procedimiento": "Abierto simplificado sumario (art. 159.6 LCSP), ordinaria con tramitación anticipada, no SARA, sin lotes (PCAP p.1 y p.5)",
+ "observaciones": ["En el XML de PLACSP el campo 'sin IVA' trae 29.040 €, que es el importe CON IVA. El PCAP confirma 24.000 € sin IVA", "No se exige solvencia (PCAP p.5, ap. 7)", "No se ha revisado la 'Corrección de errores de la Resolución de aprobación' (no estaba entre los ficheros descargados)", "Incluye IA explícita (informes asistidos)"]
+}
